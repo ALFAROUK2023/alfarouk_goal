@@ -8,6 +8,17 @@ struct UnitProgress {
     static func +(lhs:Self,rhs:Self)->Self{.init(completed:lhs.completed+rhs.completed,total:lhs.total+rhs.total)}
 }
 enum LearningEngine {
+    static func progress(_ value:JSONValue,kind:String,root:JSONValue)->UnitProgress {
+        if kind=="specializations"{return specialization(value,root:root)}
+        if kind=="paths"{return path(value,root:root)}
+        if kind=="subjects"{return subject(value,root:root)}
+        if kind=="items" && value.at([.field("kind")]).string=="language" {
+            let levels=value.at([.field("levels")]).elements
+            return .init(completed:levels.filter{level in level.at([.field("previouslyKnown")]).flag || (!level.at([.field("lessons")]).elements.isEmpty && level.at([.field("lessons")]).elements.allSatisfy{!$0.at([.field("completedAt")]).string.isEmpty})}.count,total:levels.count)
+        }
+        let result=learningProgress(value)
+        return .init(completed:result.done,total:result.total)
+    }
     static func subject(_ value:JSONValue,root:JSONValue)->UnitProgress {
         let course=value.at([.field("courseId")]).string
         let lessons=course.isEmpty ? value.at([.field("lessons")]).elements:(root.at([.field("items")]).elements.first{$0.at([.field("id")]).string==course}?.at([.field("lessons")]).elements ?? [])
@@ -28,6 +39,27 @@ enum LearningEngine {
     static func blockers(item:JSONValue,siblings:[JSONValue],kind:String,root:JSONValue)->[String] {
         let ids=item.at([.field("prerequisiteIds")]).elements.map(\.string)
         return siblings.filter{ids.contains($0.at([.field("id")]).string) && !(kind=="paths" ? path($0,root:root):subject($0,root:root)).done}.map{$0.at([.field("title")]).string}
+    }
+    static func next(in specialization:JSONValue,root:JSONValue)->[LearningStep]? {
+        let paths=specialization.at([.field("paths")]).elements
+        for (pathIndex,item) in paths.enumerated() {
+            if !blockers(item:item,siblings:paths,kind:"paths",root:root).isEmpty{continue}
+            let subjects=item.at([.field("subjects")]).elements
+            for (index,material) in subjects.enumerated() {
+                if !material.at([.field("optional")]).flag && !subject(material,root:root).done && blockers(item:material,siblings:subjects,kind:"subjects",root:root).isEmpty {
+                    return [.field("paths"),.index(pathIndex),.field("subjects"),.index(index)]
+                }
+            }
+            for (index,practice) in item.at([.field("practices")]).elements.enumerated() {
+                let required=practice.at([.field("requiredForCompletion")]) != .bool(false)
+                let subjectID=practice.at([.field("subjectId")]).string
+                let ready=subjectID.isEmpty || subjects.contains{$0.at([.field("id")]).string==subjectID && subject($0,root:root).done}
+                if required && ready && practice.at([.field("completedAt")]).string.isEmpty {
+                    return [.field("paths"),.index(pathIndex),.field("practices"),.index(index)]
+                }
+            }
+        }
+        return nil
     }
 }
 struct LearningOptions:View {
@@ -59,6 +91,11 @@ struct LearningOptions:View {
             }
             if ["items","assignments","specializations"].contains(kind){DatePicker("التذكير",selection:date("reminderAt"))}
             if kind=="specializations" {
+                if let next=LearningEngine.next(in:item,root:store.learning) {
+                    NavigationLink("الخطوة التالية: "+item.at(next).at([.field("title")]).string) {
+                        LearningDetail(path:path+next,kind:next.contains(.field("practices")) ? "practices":"subjects")
+                    }
+                }
                 TextField("الهدف",text:text("goal"))
                 DatePicker("البداية",selection:date("startDate"),displayedComponents:.date)
                 DatePicker("التاريخ المستهدف",selection:date("targetDate"),displayedComponents:.date)

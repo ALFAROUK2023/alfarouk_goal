@@ -70,8 +70,8 @@ struct LearningCollection:View {
                     HStack {
                         VStack(alignment:.leading) {
                             Text(item.at([.field("title")]).string)
-                            let progress=learningProgress(item)
-                            if progress.total>0 {Text("\(progress.done) / \(progress.total)").font(.caption).foregroundStyle(.secondary)}
+                            let progress=LearningEngine.progress(item,kind:kind,root:store.learning)
+                            if progress.total>0 {Text("\(progress.completed) / \(progress.total)").font(.caption).foregroundStyle(.secondary)}
                         }
                         Spacer()
                         if !item.at([.field("completedAt")]).string.isEmpty {Image(systemName:"checkmark.circle.fill")}
@@ -120,8 +120,8 @@ struct LearningDetail:View {
                     }))
                 }
             }
-            let progress=learningProgress(item)
-            if progress.total>0 {Section("التقدم") {ProgressView(value:Double(progress.done),total:Double(progress.total));Text("\(progress.done) من \(progress.total)")}}
+            let progress=LearningEngine.progress(item,kind:kind,root:store.learning)
+            if progress.total>0 {Section("التقدم") {ProgressView(value:Double(progress.completed),total:Double(progress.total));Text("\(progress.completed) من \(progress.total)")}}
             LearningOptions(path:path,kind:kind)
             ForEach(children(kind),id:\.key) { child in
                 NavigationLink(child.title) {LearningCollection(path:path+[.field(child.key)],title:child.title,kind:child.key)}

@@ -2,6 +2,13 @@ import XCTest
 @testable import AlfaroukGoals
 
 final class CoreTests:XCTestCase {
+    func testNextLearningStepSkipsBlockedPath() {
+        let subject:JSONValue = .object(["title":.string("Required"),"lessons":.array([])])
+        let blocked:JSONValue = .object(["id":.string("first"),"prerequisiteIds":.array([.string("second")]),"subjects":.array([subject])])
+        let ready:JSONValue = .object(["id":.string("second"),"subjects":.array([subject])])
+        let specialization:JSONValue = .object(["paths":.array([blocked,ready])])
+        XCTAssertEqual(LearningEngine.next(in:specialization,root:.null),[.field("paths"),.index(1),.field("subjects"),.index(0)])
+    }
     func testWeightedProgressExcludesCancelledIncludesSkipped() {
         func row(_ status:String,_ weight:Double)->Record {Record(fields:["status":.string(status),"weight":.number(weight)])}
         let score=ProgressScore([row("completed",3),row("skipped",1),row("cancelled",100)])
