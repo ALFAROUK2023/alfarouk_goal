@@ -23,6 +23,34 @@ jobs:
       - name: Build and test
         run: bash tools/verify_macos.sh
 
+      - name: Build unsigned Release app for iOS
+        run: |
+          xcodebuild \
+            -project AlfaroukGoals.xcodeproj \
+            -scheme AlfaroukGoals \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath DerivedDataBuild \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R DerivedDataBuild/Build/Products/Release-iphoneos/AlfaroukGoals.app build/Payload/
+          cd build
+          zip -r -y AlfaroukGoals.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlfaroukGoals-unsigned-ipa
+          path: build/AlfaroukGoals.ipa
+          retention-days: 14
+
       - name: Preserve test results and screenshots
         if: always()
         uses: actions/upload-artifact@v4
