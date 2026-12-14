@@ -95,7 +95,7 @@ struct RecordEditor: View {
     var body: some View {
         Form {
             Section("التفاصيل") {
-                TextField("العنوان",text:$title)
+                TextField("العنوان",text:$title).accessibilityIdentifier("task-title")
                 TextField("ملاحظات",text:$notes,axis:.vertical).lineLimit(3...8)
                 DatePicker("التاريخ",selection:$date,displayedComponents:.date)
             }
@@ -119,7 +119,7 @@ struct RecordEditor: View {
                 Stepper("إلى صفحة \(toPage)",value:$toPage,in:fromPage...604)
             }
             Section("التنبيه") { Toggle("تذكير محلي",isOn:$reminder);if reminder { DatePicker("الموعد",selection:$reminderDate,in:Date()...) } }
-            Section { Button("حفظ",action:save).disabled(title.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) }
+            Section { Button("حفظ",action:save).disabled(title.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty).accessibilityIdentifier("save-record") }
         }.navigationTitle(existing == nil ? "إضافة" : "تعديل")
         .toolbar { if existing == nil { Button("إلغاء") { dismiss() } } }
         .onAppear(perform:load).onChange(of:fromPage) { _,v in toPage=max(v,toPage) }

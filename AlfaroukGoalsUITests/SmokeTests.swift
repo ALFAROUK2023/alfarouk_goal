@@ -14,13 +14,13 @@ final class SmokeTests:XCTestCase {
     }
     func testCreateTaskSurvivesRelaunch() {
         let app=XCUIApplication();app.launch()
-        XCTAssertTrue(app.buttons["إضافة مهمة"].waitForExistence(timeout:20))
-        app.buttons["إضافة مهمة"].tap()
-        let title=app.textFields["العنوان"]
+        XCTAssertTrue(app.buttons["add-task"].waitForExistence(timeout:20))
+        app.buttons["add-task"].tap()
+        let title=app.textFields["task-title"]
         XCTAssertTrue(title.waitForExistence(timeout:10));title.tap()
         let name="UI persistence "+UUID().uuidString
         title.typeText(name)
-        app.buttons["حفظ"].tap()
+        app.buttons["save-record"].tap()
         app.terminate();app.launch()
         XCTAssertTrue(app.buttons["tab-0"].waitForExistence(timeout:20))
         app.swipeUp();app.swipeUp()

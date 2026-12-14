@@ -65,7 +65,7 @@ struct CyberDashboardView:View {
                 let next=tasks.filter{!$0.complete && !$0.text("startTime").isEmpty && $0.start>Date()}.sorted{$0.start<$1.start}.first
                 if let next{CyberPanel(title:"NEXT ACTIVITY // النشاط التالي"){TaskRow(record:next,table:"tasks")}}
                 CyberPanel(title:"QUICK OPERATIONS // العمليات السريعة"){
-                    HStack{Button("إضافة مهمة"){adding=true}.buttonStyle(.borderedProminent);NavigationLink("الجدول الأسبوعي"){LectureDayView()}.buttonStyle(.bordered)}
+                    HStack{Button("إضافة مهمة"){adding=true}.buttonStyle(.borderedProminent).accessibilityIdentifier("add-task");NavigationLink("الجدول الأسبوعي"){LectureDayView()}.buttonStyle(.bordered)}
                     HStack{NavigationLink("تخطيط اليوم"){DayPlannerView(day:day)};Spacer();NavigationLink("مركز التنبيهات"){ReminderCenterView()}}
                 }
                 CyberPanel(title:"ACADEMIC TRACK // الجامعة والمسار الأكاديمي"){
