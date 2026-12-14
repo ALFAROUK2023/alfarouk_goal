@@ -15,7 +15,7 @@ def render(value):
 
 info = {
     'CFBundleDevelopmentRegion':'ar', 'CFBundleDisplayName':'أهداف الفاروق', 'CFBundleExecutable':'$(EXECUTABLE_NAME)',
-    'CFBundleIdentifier':'$(PRODUCT_BUNDLE_IDENTIFIER)', 'CFBundleInfoDictionaryVersion':'6.0', 'CFBundleName':'$(PRODUCT_NAME)',
+    'CFBundleIdentifier':'com.alfarouk.goals.ios', 'CFBundleInfoDictionaryVersion':'6.0', 'CFBundleName':'$(PRODUCT_NAME)',
     'CFBundlePackageType':'APPL', 'CFBundleShortVersionString':'$(MARKETING_VERSION)', 'CFBundleVersion':'$(CURRENT_PROJECT_VERSION)',
     'UIAppFonts':['Resources/uthmanic.ttf','Resources/IBMPlexSansArabic-Regular.ttf','Resources/IBMPlexSansArabic-Medium.ttf','Resources/IBMPlexSansArabic-Bold.ttf'], 'LSRequiresIPhoneOS':True, 'NSFaceIDUsageDescription':'فتح سجل أهداف الفاروق وحماية بياناتك الشخصية.',
     'UILaunchScreen':{}, 'UISupportedInterfaceOrientations':['UIInterfaceOrientationPortrait','UIInterfaceOrientationLandscapeLeft','UIInterfaceOrientationLandscapeRight'],

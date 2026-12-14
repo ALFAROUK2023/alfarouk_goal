@@ -60,8 +60,7 @@ struct RecordListView: View {
         List {
             Picker("الحالة",selection:$filter) { Text("الكل").tag(0);Text("جارية").tag(1);Text("مكتملة").tag(2) }.pickerStyle(.segmented)
             if records.isEmpty { ContentUnavailableView("لا توجد سجلات",systemImage:"tray",description:Text("اضغط + للإضافة")) }
-            ForEach(records) { record in TaskRow(record:record,table:table).listRowSeparator(.hidden) }
-            .deleteDisabled(readOnly)
+            ForEach(records) { record in TaskRow(record:record,table:table).listRowSeparator(.hidden).deleteDisabled(readOnly) }
             .onDelete { indices in
                 let removing = indices.map { records[$0] }
                 store.perform { for record in removing { try store.remove(record,table:table) } }
