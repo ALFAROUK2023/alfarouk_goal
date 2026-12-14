@@ -57,6 +57,8 @@ def configs(prefix, settings):
 common = {'SDKROOT':'iphoneos','IPHONEOS_DEPLOYMENT_TARGET':'17.0','SWIFT_VERSION':'5.0','CLANG_ENABLE_MODULES':'YES','CLANG_ENABLE_OBJC_ARC':'YES','ENABLE_TESTABILITY':'YES'}
 project_configs = configs('project-',common)
 app_configs = configs('app-',{'PRODUCT_BUNDLE_IDENTIFIER':'com.alfarouk.goals.ios','PRODUCT_NAME':'$(TARGET_NAME)','INFOPLIST_FILE':'AlfaroukGoals/Info.plist','TARGETED_DEVICE_FAMILY':'1,2','MARKETING_VERSION':'0.2.0','CURRENT_PROJECT_VERSION':'2','CODE_SIGN_STYLE':'Automatic','ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon','OTHER_LDFLAGS':'$(inherited) -lz','SWIFT_EMIT_LOC_STRINGS':'YES','ENABLE_USER_SCRIPT_SANDBOXING':'YES'})
+for mode in ['Debug','Release']:
+    objects[uid('app-'+mode)]['buildSettings']['CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]'] = 'AlfaroukGoals/Simulator.entitlements'
 test_configs = configs('test-',{'PRODUCT_BUNDLE_IDENTIFIER':'com.alfarouk.goals.ios.tests','PRODUCT_NAME':'$(TARGET_NAME)','GENERATE_INFOPLIST_FILE':'YES','TEST_HOST':'$(BUILT_PRODUCTS_DIR)/AlfaroukGoals.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AlfaroukGoals','BUNDLE_LOADER':'$(TEST_HOST)','CODE_SIGN_STYLE':'Automatic','TARGETED_DEVICE_FAMILY':'1,2'})
 target = add('target',{'isa':'PBXNativeTarget','buildConfigurationList':app_configs,'buildPhases':[sources,frameworks,resources],'buildRules':[],'dependencies':[],'name':'AlfaroukGoals','productName':'AlfaroukGoals','productReference':product,'productType':'com.apple.product-type.application'})
 proxy = add('proxy',{'isa':'PBXContainerItemProxy','containerPortal':uid('project'),'proxyType':1,'remoteGlobalIDString':target,'remoteInfo':'AlfaroukGoals'})
