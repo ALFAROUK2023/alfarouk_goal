@@ -1,0 +1,29 @@
+name: Validate iOS
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select an available iPhone simulator
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          devices=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','--json']))['devices']
+          matches=[d for runtime,rows in devices.items() if 'iOS' in runtime for d in rows if 'iPhone' in d['name'] and d.get('isAvailable')]
+          if not matches: raise SystemExit('No iOS iPhone simulator installed')
+          with open(os.environ['GITHUB_ENV'],'a') as f: f.write('IOS_SIMULATOR_DESTINATION=platform=iOS Simulator,id='+matches[0]['udid']+'\n')
+          PY
+      - name: Build and test
+        run: bash tools/verify_macos.sh
+
+      - name: Preserve test results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-results
+          path: .build/
+          if-no-files-found: ignore

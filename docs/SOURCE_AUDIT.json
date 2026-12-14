@@ -1,0 +1,2719 @@
+[
+  {
+    "path": "lib/app/app.dart",
+    "lines": 335,
+    "sha256": "64d88ebda6b83feff4725f08bcf769b5d1cbf9ecf3069d07b1f78ac12e3e0ea5",
+    "symbols": [
+      "AlfaroukGoalsApp",
+      "_AlfaroukGoalsAppState"
+    ],
+    "uiLabels": [
+      "تعذر فتح البيانات. إعادة المحاولة"
+    ]
+  },
+  {
+    "path": "lib/app/theme.dart",
+    "lines": 334,
+    "sha256": "34165d4a85ee390528921c4a28bd97632bbd3dc0a2eb60ba8e3466df12071595",
+    "symbols": [
+      "CyberTheme"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/constants/app_constants.dart",
+    "lines": 59,
+    "sha256": "1ecf7608184a8d06e3ca934ffa2773317744eb063bd5315e26ded548ad5e4c11",
+    "symbols": [
+      "AppConstants"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/constants/club_exercise_library.dart",
+    "lines": 467,
+    "sha256": "6e7d13bee4fa420f6055f2a0ea7ef33e539c0b2650a90a23780dcfc692d8a83d",
+    "symbols": [
+      "ClubExerciseLibrary"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/constants/club_plan_templates.dart",
+    "lines": 405,
+    "sha256": "978e190547ad1b7696cfbb2e8db61f19943b4757adb4cc0116071c2de74a521c",
+    "symbols": [
+      "ClubPlanTemplates"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/constants/quran_metadata.dart",
+    "lines": 1247,
+    "sha256": "b489d082d95cd14c4d17cddc7c181791f7ac5a1e408e9e62f6b589592be1afc7",
+    "symbols": [
+      "QuranMetadata"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/activity_log_provider.dart",
+    "lines": 96,
+    "sha256": "9b37a4ccaaa8b3cf11ac36bed052c4a302c5fbd09e2ba87591fb42b1ee774914",
+    "symbols": [
+      "ActivityLogState",
+      "ActivityLogNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/auth_lock_provider.dart",
+    "lines": 146,
+    "sha256": "39e7bacafe5061cd342a1d29593b424c89d10289615da6d2e15da3c8891e1b69",
+    "symbols": [
+      "AuthLockState",
+      "AuthLockNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/database_provider.dart",
+    "lines": 6,
+    "sha256": "4808bf25a23d3cc631b8d568e5fd52c46208130f8f23847109b59c5a9c5a4d49",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/learning_provider.dart",
+    "lines": 580,
+    "sha256": "7d2d5bc7873167e8051ab477d6eacf1620b2e83b22a03f3816390a29afe1698c",
+    "symbols": [
+      "LearningNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/progress_provider.dart",
+    "lines": 143,
+    "sha256": "55f5c098eb7c41b1c72e02bc1e978c1cc80326ee505e2addb5fdbec244ffe165",
+    "symbols": [
+      "ProgressState",
+      "ProgressNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/quran_provider.dart",
+    "lines": 244,
+    "sha256": "8a0658758a3fc67dc28e1f8d3daf4d469ed7cd9072dbc7bfba44c50b9ed3ed35",
+    "symbols": [
+      "QuranState",
+      "QuranNotifier"
+    ],
+    "uiLabels": [
+      "$label: $desc",
+      "تأكيد مراجعة الحفظ",
+      "$label: $desc"
+    ]
+  },
+  {
+    "path": "lib/core/providers/settings_provider.dart",
+    "lines": 216,
+    "sha256": "2b01da636d122791b70fdf4920be3233f27949eb0e1b948296496ba4bd45978b",
+    "symbols": [
+      "SettingsNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/providers/tasks_provider.dart",
+    "lines": 501,
+    "sha256": "591bcf4966294284022b31bf667a44040b59be65de707b530502111782e6da0f",
+    "symbols": [
+      "TasksState",
+      "TasksNotifier"
+    ],
+    "uiLabels": [
+      "${original.title} (نسخة)"
+    ]
+  },
+  {
+    "path": "lib/core/providers/university_provider.dart",
+    "lines": 917,
+    "sha256": "d2166daaf9442e4f71965ab0d2390f7b8a14dbb7c1c3d3a49207cb2c5fdd1f57",
+    "symbols": [
+      "UniversityState",
+      "UniversityNotifier"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/security/security_service.dart",
+    "lines": 294,
+    "sha256": "288d1bd82975f26702cf54fa2b4268981941fdee169d4a44e1a9637b0bb755f6",
+    "symbols": [
+      "BiometricCapability",
+      "BiometricAuthStatus",
+      "BiometricAuthResult",
+      "SecurityService"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/core/utils/date_utils.dart",
+    "lines": 130,
+    "sha256": "4375f09702c6cb8a053e8ced69fedbdebf8b60f8a066df87303d5211645216e5",
+    "symbols": [
+      "AppDateUtils"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/database/app_database.dart",
+    "lines": 4203,
+    "sha256": "d0224c403b724369013743b7d4a62908f00370c7fb4547b4086898c4460adb94",
+    "symbols": [
+      "AppDatabase"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/database/daily_snapshot_schema.dart",
+    "lines": 65,
+    "sha256": "e6f9faecdd4c7b249b1da852d60016262653585e25bf502ee56a74e6f816d7b3",
+    "symbols": [
+      "DailySnapshotSchema"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/features/calendar/historical_calendar_widget.dart",
+    "lines": 359,
+    "sha256": "b96ebdaef3c626faada0f4ffe311e8cf1abc07c30aae20db2a5ecec897a6d26d",
+    "symbols": [
+      "HistoricalCalendarWidget",
+      "_HistoricalCalendarWidgetState"
+    ],
+    "uiLabels": [
+      "${date.day}"
+    ]
+  },
+  {
+    "path": "lib/features/comparison/comparison_screen.dart",
+    "lines": 777,
+    "sha256": "065b930264bd9a8f3f49fb383a8ec0d65cfb38dae9f8beb86a8303487561c2a1",
+    "symbols": [
+      "ComparisonMode",
+      "ComparisonScreen",
+      "_ComparisonScreenState"
+    ],
+    "uiLabels": [
+      "تعذر تصدير تقرير المقارنة: $e",
+      "PERFORMANCE OBSERVATORY // BENCHMARKS",
+      "المقارنة الذاتية وتطور الأداء",
+      "اختيار الفترة الأولى",
+      "اختيار الفترة الثانية",
+      "مقارنة المؤشرات والبيانات",
+      "// DELTA_READINGS",
+      "نسبة إنجاز المهام",
+      "${report.completionRateDelta >= 0 ? ",
+      "المهام المنجزة",
+      "${report.completedTasksDelta >= 0 ? ",
+      "النقاط المكتسبة",
+      "${report.pointsDelta >= 0 ? ",
+      "الالتزام الأكاديمي والرياضي",
+      "مقابل $previousVal",
+      "الورد القرآني · أول $elapsedDays أيام من الأسبوع"
+    ]
+  },
+  {
+    "path": "lib/features/comparison/subject_comparison_panel.dart",
+    "lines": 137,
+    "sha256": "de4dc0a4da268c87d7edfcddb69d289ea651e759987db820bafe11930ea21165",
+    "symbols": [
+      "SubjectComparisonPanel",
+      "_SubjectComparisonPanelState"
+    ],
+    "uiLabels": [
+      "مقارنة حسب المقرر"
+    ]
+  },
+  {
+    "path": "lib/features/home/day_planner_screen.dart",
+    "lines": 232,
+    "sha256": "aca9243ba167257e126c6f26e449d1dbfec64b6c20a95b2cd300f8b8f474eca8",
+    "symbols": [
+      "DayPlannerScreen",
+      "_DayPlannerScreenState"
+    ],
+    "uiLabels": [
+      "إعادة تخطيط اليوم",
+      "وقت التنقّل قبل الموعد وبعده",
+      "$minutes دقيقة",
+      "لا توجد مهام تحتاج إلى نقل اليوم.",
+      "لا توجد فترة متاحة قبل الموعد",
+      "اعتمد المواعيد",
+      "أسبوع الاختبارات",
+      "لا توجد اختبارات خلال الأيام السبعة المقبلة."
+    ]
+  },
+  {
+    "path": "lib/features/home/home_screen.dart",
+    "lines": 1334,
+    "sha256": "43754786fb83ad5d70414cab7b79b28e6837bea9b02b866d1e346c72c21e4903",
+    "symbols": [
+      "HomeScreen",
+      "_HomeScreenState",
+      "_DashboardClock",
+      "_DashboardClockState"
+    ],
+    "uiLabels": [
+      "ALFAROUK // COMMAND",
+      "أهداف الفاروق",
+      "رتبة: منضبط // مستوى $currentLevel",
+      "${progressState.totalPoints} XP",
+      "المتبقي للمستوى التالي: ${300 - xpInCurrentLevel} XP",
+      "${levelProgressPct.toInt()}%",
+      "أقرب اختبار أو تسليم · ${AppDateUtils.formatArabicShortDate(deadline.$2)}",
+      "الجامعة والمسار الأكاديمي",
+      "UNIVERSITY // ACADEMIC_DISCIPLINE",
+      "لا توجد محاضرات أو تسليمات جامعية مجدولة لهذا اليوم.",
+      "الحفظ والمراجعة",
+      "$completed سورة مكتملة · $needs تحتاج تثبيتًا",
+      "تسليم: ${assignment.dueDate}  |  ${assignment.points} XP",
+      "الموعد النهائي: ${AppDateUtils.formatDate(project.deadline)}",
+      "// محاضرة",
+      "${lecture.startTime} - ${lecture.endTime}  |  قاعة: ${lecture.room}",
+      "تعديل الموعد أو التذكير"
+    ]
+  },
+  {
+    "path": "lib/features/home/widgets/current_activity_card.dart",
+    "lines": 145,
+    "sha256": "5d68c5f12560720c38b70bdf9e6ea703fc4c7c89bfdadc4b5f3b72690e6b7a70",
+    "symbols": [
+      "CurrentActivityCard",
+      "_CurrentActivityCardState"
+    ],
+    "uiLabels": [
+      "قيد التنفيذ حالياً في خطتك",
+      "المتبقي على النهاية: ${AppDateUtils.formatCountdown(_remainingDuration)}"
+    ]
+  },
+  {
+    "path": "lib/features/home/widgets/next_activity_card.dart",
+    "lines": 197,
+    "sha256": "e6fad0e7d9007aa2d517c12a4b098c3ce34e90e92ea763afcc98d1f1644b275b",
+    "symbols": [
+      "NextActivityCard",
+      "_NextActivityCardState"
+    ],
+    "uiLabels": [
+      "العد التنازلي حتى البدء:"
+    ]
+  },
+  {
+    "path": "lib/features/learning/learning_actions.dart",
+    "lines": 182,
+    "sha256": "3c0816f0ed8549c4b432f7195cda79ef744ba94e2baeafdfdb243a0ecb52a38a",
+    "symbols": [
+      "LearningDateField",
+      "LearningLoadError"
+    ],
+    "uiLabels": [
+      "تم نسخ الرابط لفتحه في المتصفح.",
+      "تعذّر فتح الرابط. تأكد من وجود متصفح.",
+      "إلغاء",
+      "تأكيد",
+      "اختر وقتًا في المستقبل.",
+      "تعذّر تحميل التعليم. إعادة المحاولة"
+    ]
+  },
+  {
+    "path": "lib/features/learning/learning_editors.dart",
+    "lines": 722,
+    "sha256": "f787aa9098ccf1259ff4b2b022a742addd4acbba1e8934c4e4e4c4cff6bd9c8a",
+    "symbols": [
+      "_LessonEditor",
+      "_LessonEditorState",
+      "_ItemEditor",
+      "_ItemEditorState",
+      "_LevelEditor",
+      "_LevelEditorState",
+      "_AssignmentEditor",
+      "_AssignmentEditorState"
+    ],
+    "uiLabels": [
+      "تعديل الدرس",
+      "عنوان الدرس",
+      "رابط الدرس (اختياري)",
+      "ملاحظات الدرس",
+      "حُذف هذا العنصر.",
+      "نوع التعلّم",
+      "اسم ${_kind.label}",
+      "المصدر (اختياري)",
+      "رابط المحتوى (اختياري)",
+      "سلسلة من حلقات أو دروس",
+      "اضبط دروس كل مستوى ومعرفته السابقة من داخل اللغة.",
+      "الهدف الأسبوعي (0 بدون هدف)",
+      "ملاحظات وفوائد (اختياري)",
+      "اسم المستوى",
+      "عدد دروس المستوى",
+      "أعرف هذا المستوى مسبقًا",
+      "يظهر كمكتمل سابقًا في سجل اللغة",
+      "أضف كورسًا أو لغة أولًا لربط التكليف بها.",
+      "الكورس أو اللغة",
+      "المستوى",
+      "اللغة كاملة",
+      "اسم التكليف",
+      "تفاصيل التكليف"
+    ]
+  },
+  {
+    "path": "lib/features/learning/learning_screen.dart",
+    "lines": 1123,
+    "sha256": "e9dab9dab2fe5dd4878a26abee1afd5c806bd8a4d186325febbf24bf3819c3d2",
+    "symbols": [
+      "EducationScreen",
+      "_EducationScreenState",
+      "LearningProgressCard",
+      "_LearningItemCard",
+      "LearningDetailScreen",
+      "_LearningDetailScreenState",
+      "LearningAssignmentTile",
+      "_LearningAssignmentTileState",
+      "LearningAssignmentScreen",
+      "_ItemAssignments",
+      "HomeLearningCard"
+    ],
+    "uiLabels": [
+      "التعليم المستقل",
+      "ابحث في التعليم",
+      "الجارية",
+      "المكتملة",
+      "الكل",
+      "تقدم التعليم",
+      "${spec.title} · ${(SpecializationProgress(data, spec).fraction * 100).round()}%",
+      "الأهداف الأسبوعية",
+      "${item.title} · ${item.completedBetween(start, end)} / ${item.weeklyGoal}",
+      "${item.kind.label} · ${item.progressLabel}",
+      "فتح المتابعة",
+      "هذا العنصر غير موجود أو حُذف.",
+      "المصدر",
+      "تكليف جديد",
+      "التكاليف (${assignments.where((a) => a.done).length}/${assignments.length})",
+      "ملاحظات وفوائد",
+      "إغلاق",
+      "الملاحظات",
+      "إضافة مستوى",
+      "${item?.title ?? ",
+      "${!a.done && a.deadline!.isBefore(DateTime.now()) ? ",
+      "فتح التعلّم المرتبط",
+      "تكليف التعلّم",
+      "حُذف هذا التكليف.",
+      "التكاليف",
+      "لا توجد تكاليف مرتبطة بعد.",
+      "التعليم",
+      "فتح التعليم",
+      "أكمل من هنا",
+      "إضافة تعلّم",
+      "مواعيد التعلّم",
+      "تكاليف التعليم المستحقة",
+      "${data.item(assignment.itemId)?.title} · ${learningDate(context, assignment.deadline!)}"
+    ]
+  },
+  {
+    "path": "lib/features/learning/specialization_editors.dart",
+    "lines": 682,
+    "sha256": "14f35fa24d863124d4e749a86071826fae419025bd00f6f7d6e30d9d4570c12d",
+    "symbols": [
+      "SpecializationEdit",
+      "_SpecializationEditor",
+      "_SpecializationEditorState"
+    ],
+    "uiLabels": [
+      "أين تريد إضافة التكليف؟",
+      "تكليف كورس أو لغة",
+      "${editing ? ",
+      "هدف الدروس الأسبوعي (0 بدون هدف)",
+      "مواعيد الدراسة الأسبوعية",
+      "يوم الدراسة",
+      "إضافة وقت دراسة",
+      "${learningWeekdays[s.weekday]} · ${TimeOfDay(hour: s.hour, minute: s.minute).format(context)}",
+      "مصدر المادة",
+      "مادة مستقلة بدروسها",
+      "ربط: ${c.title}",
+      "عدد دروس المادة",
+      "دروس الكورس وتقدمها مشتركة هنا؛ لا تحتاج تسجيلها مرة ثانية.",
+      "أعرف المادة مسبقًا",
+      "تدخل في تقدم المسار، دون احتسابها كإنجاز جديد.",
+      "مادة اختيارية",
+      "لا تمنع اكتمال المسار.",
+      "المتطلبات السابقة (اختياري)",
+      "ربط التطبيق",
+      "للمسار كله",
+      "مشروع تطبيقي",
+      "عند إيقافه يسجل كواجب.",
+      "شرط لإكمال المسار"
+    ]
+  },
+  {
+    "path": "lib/features/learning/specialization_screen.dart",
+    "lines": 1200,
+    "sha256": "ac18660d1c5e91f6dc6613723f4dc8811c553f36c011ee92ac3599507b5c3ce4",
+    "symbols": [
+      "SpecializationsPane",
+      "_SpecializationsPaneState",
+      "SpecializationCard",
+      "SpecializationScreen",
+      "_SpecializationScreenState",
+      "SpecializationHomeSummary",
+      "EducationArchiveScreen",
+      "SpecializationTaskSummary",
+      "_SpecializationTaskSummaryState"
+    ],
+    "uiLabels": [
+      "ابحث في التخصصات",
+      "كل التخصصات",
+      "الجارية",
+      "المكتملة",
+      "الهدف: ${learningDate(context, spec.targetDate!)}",
+      "التخصصات",
+      "حُذف هذا العنصر.",
+      "حُذف هذا التطبيق.",
+      "فتح المسار",
+      "البداية: ${learningDate(context, spec.startDate!)}",
+      "مواعيد الدراسة الأسبوعية",
+      "الخطوة التالية",
+      "${next.path.title} · ${next.subject?.title ?? next.practice!.title}",
+      "أكمل من حيث توقفت",
+      "أضف المواد أو راجع المتطلبات السابقة لتحديد الخطوة التالية.",
+      "خطتك تبدأ بمسار. أضف موادك ثم تطبيقاتك العملية.",
+      "${index + 1}. ${path.title}",
+      "يسبقه: ${blockers.join(",
+      "كل التطبيقات · ${path.practices.where((p) => p.done).length} من ${path.practices.length}",
+      "أنهيت الدروس؛ أكمل التطبيق العملي لإتمام المسار.",
+      "${index + 1}. ${subject.title}",
+      "كورس مرتبط: ${data.item(subject.courseId!)?.title ?? ",
+      "اختيارية · لا تمنع إكمال المسار",
+      "يسبقها: ${blockers.join(",
+      "التطبيق العملي والتكاليف",
+      "${task.isProject ? ",
+      "المادة: ${path.subjects.where((s) => s.id == task.subjectId).firstOrNull?.title ?? ",
+      "${!task.done && task.deadline!.isBefore(DateTime.now()) ? ",
+      "تذكير: ${learningDate(context, task.reminderAt!)}",
+      "تابع الدرس التالي",
+      "فتح المصدر",
+      "الكورس الأصلي",
+      "التالي: ${next.path.title} · ${next.subject?.title ?? next.practice!.title}",
+      "اليوم · ${TimeOfDay(hour: slot.hour, minute: slot.minute).format(context)}",
+      "متابعة التخصص",
+      "${entry.spec.title} · ${learningDate(context, entry.task.deadline!)}",
+      "أرشيف التعليم السابق",
+      "سجلات البودكاست والتطوير محفوظة للقراءة. لا تدخل في تقدم التعليم أو تذكيراته الجارية.",
+      "لا توجد سجلات مؤرشفة.",
+      "${item.kind.label} · ${item.progressLabel}",
+      "الإكمال: ${learningDate(context, item.completedAt!)}",
+      "التذكير السابق: ${learningDate(context, item.reminderAt!)} (متوقف)",
+      "فتح المصدر",
+      "${spec.title} · ${path.title}",
+      "${task.isProject ? ",
+      "${!task.done && task.deadline!.isBefore(DateTime.now()) ? ",
+      "فتح التطبيق المرتبط"
+    ]
+  },
+  {
+    "path": "lib/features/progress/progress_screen.dart",
+    "lines": 1230,
+    "sha256": "3df7673aeb454721f31244b33d730ed6c4ec1d060027b727d1af494d32affe8e",
+    "symbols": [
+      "ProgressScreen",
+      "_ProgressScreenState"
+    ],
+    "uiLabels": [
+      "تعذر إنشاء ملف PDF: $e",
+      "PERFORMANCE INTELLIGENCE // ANALYTICS",
+      "مركز قياس الأداء والتقدم",
+      "المقارنة الذاتية وتطور الأداء",
+      "مقارنة الفترات الزمنية السابقة وتحليل قفزات الإنجاز الشخصية.",
+      "معدل الانضباط والإنجاز لليوم",
+      "// BADGES_VAULT",
+      "المؤشرات العامة للأداء والإنتاجية:",
+      "معدل الإنجاز اليومي خلال الأسبوع الحالي (%)",
+      "// WEEKLY_RADAR",
+      "${val.toInt()}%",
+      "ملخص الأسبوع الحالي:",
+      "لا توجد سجلات نشاط مسجلة بعد.",
+      "الاستنتاجات والتحليلات الذكية:",
+      "// DETERMINISTIC_LOGIC",
+      "أضف أنشطتك لهذا الأسبوع لتبدأ الخوارزمية المحلية بتوليد استنتاجات دقيقة."
+    ]
+  },
+  {
+    "path": "lib/features/quran/madinah_page.dart",
+    "lines": 201,
+    "sha256": "063e54fb56cf2c27a59aa2f7fc0886b2d16ecc307f211bdfa19695ad337bda18",
+    "symbols": [
+      "MadinahPage"
+    ],
+    "uiLabels": [
+      "تعذّر فتح الصفحة. أعد المحاولة",
+      "سورة ${surah.nameArabic}"
+    ]
+  },
+  {
+    "path": "lib/features/quran/mushaf_screen.dart",
+    "lines": 998,
+    "sha256": "00ae5c33871bfda5ebcac148047dbefcddab375c241f2d5113c2ec9adad55fae",
+    "symbols": [
+      "MushafProgress",
+      "MushafScreen",
+      "_Reader",
+      "_ReaderState",
+      "_VerseRecallScreen",
+      "_VerseRecallScreenState",
+      "MushafWeeklyReading",
+      "_MushafWeeklyReadingState",
+      "_MushafIndex",
+      "_MushafIndexState"
+    ],
+    "uiLabels": [
+      "المصحف الشريف",
+      "إعادة المحاولة",
+      "تعذّر حفظ موضع القراءة",
+      "علامة للصفحة $page",
+      "اسم العلامة",
+      "حفظ",
+      "خطة الورد والختمة",
+      "أدخل نطاقًا صالحًا وهدفًا من 1 إلى 604.",
+      "حفظ",
+      "تعذّر فتح الآية. أعد المحاولة.",
+      "$name · آية ${verse[1]}",
+      "نُسخت الآية",
+      "$name · آية ${verse[1]}",
+      "$name · آية ${verse[1]}",
+      "المصحف الشريف",
+      "أكملت صفحات خطة الختمة.",
+      "سجل الورد",
+      "${progress.history[day]!.length} صفحة",
+      "لم تُسجّل صفحات بعد.",
+      "وضع القراءة المركّزة",
+      "متابعة الورد من آخر موضع",
+      "تقدّم الورد الأسبوعي",
+      "خطة الورد والختمة",
+      "منبّه الورد",
+      "سجل الورد",
+      "${progress.page} / $_total\\nالورد: ${progress.today.length} صفحة · الباقي $remaining",
+      "اختبار الحفظ",
+      "سمّع الآية من حفظك، ثم أظهر النص وقارن تلاوتك.",
+      "الورد القرآني · $total صفحة",
+      "فهرس المصحف",
+      "لا توجد إشارات مرجعية.",
+      "صفحة ${entry.value}",
+      "تعذّر فتح فهرس البحث.",
+      "لا توجد نتائج.",
+      "${QuranMetadata.getSurahByNumber(row[0] as int)?.nameArabic} · آية ${row[1]} · صفحة ${row[2]}",
+      "$page"
+    ]
+  },
+  {
+    "path": "lib/features/quran/quran_log_data.dart",
+    "lines": 373,
+    "sha256": "c8240acaa1f0eb2a307f0851d30e291ea54f0d40b90485b52031a7b8810543a8",
+    "symbols": [
+      "QuranCyclePart",
+      "QuranVerseIndex",
+      "QuranLogSummary",
+      "QuranLogDate"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/features/quran/quran_log_widgets.dart",
+    "lines": 1008,
+    "sha256": "bb1ebd6ea7e90bd21f9e5deddb7a4c589333a35d7ed0c397ab82749a2602ba64",
+    "symbols": [
+      "QuranLogTab",
+      "_QuranLogTabState",
+      "QuranLogTile",
+      "QuranCoveragePanel",
+      "_QuranCoveragePanelState",
+      "QuranLogProgress",
+      "_ConfirmMemorization",
+      "_ConfirmMemorizationState",
+      "_QuranRatingMap",
+      "_QuranRatingMapState",
+      "QuranCompletionMap"
+    ],
+    "uiLabels": [
+      "حذف المراجعة؟",
+      "إلغاء",
+      "حذف",
+      "تعذّر حذف المراجعة. أعد المحاولة.",
+      "حُذفت المراجعة. تعذّر تحديث التنبيهات.",
+      "آخر $kind",
+      "لم تسجّل $kind حتى الآن.",
+      "${latest.rangeLabel} · ${latest.logDate}",
+      "سجل $kind",
+      "ابحث بالسورة أو المقطع",
+      "لا توجد تسجيلات مطابقة.",
+      "عرض المزيد",
+      "مجدول سابقًا · ${item.scheduledDate}",
+      "اختر سورة لعرض سجلها",
+      "سجل السورة والإضافة",
+      "$covered من ${chosen.versesCount} آية لها تسجيل",
+      "تغطية التسميع",
+      "${summary.memorizedVerses} من ${index.verses.length} آية لها تسجيل",
+      "$finished سورة مكتملة التسجيل · ${summary.reviewed.length} سورة لها مراجعة مسجّلة",
+      "إعادة تحميل تقدّم الورد",
+      "التقييم الحالي · ${rating?.label ?? ",
+      "لا توجد تسجيلات لهذه السورة.",
+      "${record.logDate} · ${record.ratingFor(surah.number)?.label ?? ",
+      "تم تأكيد المراجعة. تعذّر تحديث التنبيهات.",
+      "تثبيت مقاطع الحفظ",
+      "حدّد المقاطع التي راجعتها وأتقنتها",
+      "الآيات ${part.from} - ${part.to}",
+      "${part.ratingAt(widget.summary.now)?.label ?? ",
+      "$completed سورة مكتملة",
+      "عرض السور",
+      "لا توجد سور مطابقة.",
+      "خريطة الإتمام",
+      "● الحفظ",
+      "● المراجعة"
+    ]
+  },
+  {
+    "path": "lib/features/quran/quran_screen.dart",
+    "lines": 360,
+    "sha256": "1852d53911ab38a95bb2922ff6027388e646ede030828613443c7df426998f18",
+    "symbols": [
+      "QuranScreen",
+      "_QuranScreenState",
+      "_QuranExportOptions",
+      "_QuranExportOptionsState"
+    ],
+    "uiLabels": [
+      "فترة تقرير القرآن",
+      "تعذر تصدير التقرير: $e",
+      "QURAN WORKSPACE // SACRED_TELEMETRY",
+      "رفيق القرآن الكريم",
+      "جارٍ تحميل سجل القرآن…",
+      "تعذّر تحميل فهرس الآيات. أعد المحاولة.",
+      "تصدير تقرير القرآن",
+      "الفترة",
+      "آخر 7 أيام",
+      "آخر 30 يومًا",
+      "فترة مخصصة",
+      "السجل الكامل",
+      "إلغاء"
+    ]
+  },
+  {
+    "path": "lib/features/quran/quran_session_editor.dart",
+    "lines": 782,
+    "sha256": "0316b40347ffd94d95b2802d93139b1fa756a73f6e5571a2dd80980e56528a96",
+    "symbols": [
+      "_SessionEditor",
+      "_SessionEditorState",
+      "_SurahPicker",
+      "_SurahPickerState"
+    ],
+    "uiLabels": [
+      "يوم تذكير المراجعة",
+      "وقت تذكير المراجعة",
+      "حُفظ الموعد. فعّل الإشعارات ليصلك التذكير.",
+      "حُفظ التسجيل. تعذرت جدولة التنبيه على الجهاز.",
+      "اسم المراجعة",
+      "بالسور",
+      "بالصفحات",
+      "بالآيات",
+      "بالصفحات",
+      "إلى سورة · ${_end?.nameArabic ?? ",
+      "تحديد الآيات",
+      "تسميع مكتمل",
+      "تقييم السور بشكل فردي${_overrides.isEmpty ? ",
+      "ذكّرني بمراجعتها",
+      "${AppDateUtils.formatDate(_remindAt!)} · ${TimeOfDay.fromDateTime(_remindAt!).format(context)}",
+      "ملاحظة (اختياري)",
+      "اختر السورة",
+      "اسم السورة أو رقمها",
+      "لا توجد سور مطابقة.",
+      "${surahs[i].number}",
+      "${surahs[i].versesCount} آية"
+    ]
+  },
+  {
+    "path": "lib/features/quran/verse_media_screen.dart",
+    "lines": 306,
+    "sha256": "8bca426662eee8606d9b18b721883b93a33996f6fb550686539a4d199fc75062",
+    "symbols": [
+      "_Reader",
+      "_Playback",
+      "VerseMediaScreen",
+      "_VerseMediaScreenState"
+    ],
+    "uiLabels": [
+      "التلاوة",
+      "إيقاف",
+      "تكرار الآية",
+      "تعذّر تشغيل التلاوة. تحقّق من اتصال الإنترنت وأعد المحاولة.",
+      "مصدر التلاوة: EveryAyah",
+      "تشغيل التلاوة متاح على أندرويد.",
+      "التفسير الميسر",
+      "مجمع الملك فهد لطباعة المصحف الشريف · موسوعة القرآن الكريم",
+      "عرض تفسير الآية",
+      "تعذّر تحميل التفسير. أعد المحاولة"
+    ]
+  },
+  {
+    "path": "lib/features/quran/widgets/quran_create_edit_dialog.dart",
+    "lines": 726,
+    "sha256": "69c1165c8ef5a3f453fa80613a79dd8f40ec9b65c8cf9c92fee0e4fd53d693fa",
+    "symbols": [
+      "QuranCreateEditDialog",
+      "_QuranCreateEditDialogState"
+    ],
+    "uiLabels": [
+      "نطاق الصفحات غير صحيح. يرجى اختيار صفحات بين 1 و 604.",
+      "QURAN REGISTRY // ENTRY_POINT",
+      "حفظ جديد (HAFZ)",
+      "مراجعة وتثبيت (REV)",
+      "أسلوب التحديد // TARGET_METHOD:",
+      "اختر السورة الكريمة",
+      "${s.number}. سورة ${s.nameArabic} (${s.pageCount}P - جزء ${s.juzNumber})",
+      "من صفحة",
+      "1 - 604",
+      "إلى صفحة",
+      "1 - 604",
+      "تغيير التاريخ ➔",
+      "ملاحظات وتوجيهات (اختياري)",
+      "مثلاً: تثبيت الربع الأول، تركيز على المتشابهات..."
+    ]
+  },
+  {
+    "path": "lib/features/quran/widgets/quran_record_card.dart",
+    "lines": 344,
+    "sha256": "3e3462e5af3ccd3ddd0528d659dd207be694126e57a24432b435aa446bfcd28c",
+    "symbols": [
+      "QuranRecordCard"
+    ],
+    "uiLabels": [
+      "تأكيد الحذف // PURGE_ENTRY",
+      "إلغاء",
+      "حذف نهائي",
+      "ص ${record.fromPage} ➔ ص ${record.toPage} // [${record.pageCount}P]"
+    ]
+  },
+  {
+    "path": "lib/features/reminders/reminders_screen.dart",
+    "lines": 464,
+    "sha256": "60320c28f0d5b1446278a911850b95e50d13ea648d50693242ca537c2b7a61da",
+    "symbols": [
+      "RemindersScreen",
+      "_RemindersScreenState",
+      "_ReminderEditor",
+      "_ReminderEditorState"
+    ],
+    "uiLabels": [
+      "المنبّهات",
+      "تفعيل الإشعارات",
+      "السماح بالمنبّهات الدقيقة",
+      "قد يصل التنبيه متأخرًا حتى تفعّل هذا الإذن.",
+      "منبّهات مسجّلة في النظام: $pendingCount",
+      "أقرب منبّه مخصّص",
+      "اختبار منبّه بعد 20 ثانية",
+      "جرّب قفل الهاتف بعد بدء الاختبار.",
+      "أضف موعدًا للورد أو الدراسة أو التمرين.",
+      "ذكّرني بعد 10 دقائق",
+      "حذف",
+      "موعد المنبّه",
+      "اسم المنبّه",
+      "يفتح عند الضغط",
+      "يتكرر أسبوعيًا",
+      "إلغاء",
+      "أدخل اسمًا وحدّد موعدًا قادمًا.",
+      "حفظ"
+    ]
+  },
+  {
+    "path": "lib/features/schedule/schedule_screen.dart",
+    "lines": 593,
+    "sha256": "3c3ea249d4a1f1235e27769c8dd703b2cceeb6246b5b4cfddc092b5ebbe9053f",
+    "symbols": [
+      "ScheduleScreen",
+      "_ScheduleScreenState"
+    ],
+    "uiLabels": [
+      "وقت متاح · $gap دقيقة",
+      "تعارض في المواعيد",
+      "الجدول الزمني وحجز الفترات",
+      "تعذّر تحديث أنشطة هذا اليوم",
+      "إعادة المحاولة",
+      "لا توجد أنشطة محجوزة لهذا اليوم",
+      "يمكنك حجز فترات زمنية للمحاضرات والنادي والمذاكرة لمنع أي تداخل زمني.",
+      "${slots.where((slot) => slot.$2.isAfter(slot.$1)).length} فترات محجوزة",
+      "مهام مرنة (غير مقيدة بوقت محدد):",
+      "${day.day}",
+      "القاعة: ${lec.room} • ${lec.durationMinutes} دقيقة",
+      "${task.startTime} - $endTime",
+      "${task.category} • ${task.durationMinutes} دقيقة"
+    ]
+  },
+  {
+    "path": "lib/features/security/lock_screen.dart",
+    "lines": 369,
+    "sha256": "f7a3077cd52d72726ac06e842adcffa677057f56beeabb949fc71bdd26a7ab44",
+    "symbols": [
+      "LockScreen",
+      "_LockScreenState"
+    ],
+    "uiLabels": [
+      "SECURITY CLEARANCE // AUTH_REQUIRED",
+      "أدخل رمز المرور المكون من 4 أرقام لفتح مركز القيادة"
+    ]
+  },
+  {
+    "path": "lib/features/settings/settings_screen.dart",
+    "lines": 1966,
+    "sha256": "a9e892089716d31d2fd8129a5fb56be4ef78a0eae6fd98bf5e8a199b9003bd49",
+    "symbols": [
+      "SettingsScreen",
+      "_SettingsScreenState"
+    ],
+    "uiLabels": [
+      "تم تفعيل رمز المرور والتشفير المحلي بنجاح",
+      "تعطيل قفل النظام",
+      "هل أنت متأكد من رغبتك في إزالة رمز المرور؟ سيتم فتح التطبيق مباشرة دون طلب مصادقة.",
+      "إلغاء",
+      "تعطيل القفل",
+      "تم تعطيل رمز المرور",
+      "تم تفعيل فتح القفل بالبصمة الحيوية بنجاح",
+      "تم تعطيل فتح القفل بالبصمة الحيوية",
+      "تم تفعيل التنبيهات المجدولة بنجاح",
+      "تم رفض إذن التنبيهات. يرجى السماح بالإشعارات من إعدادات النظام في هاتفك.",
+      "تم إيقاف كافة التنبيهات المجدولة",
+      "يرجى تفعيل خيار التنبيهات أعلاه أولاً لإجراء الفحص",
+      "تم إرسال إشعار تجريبي فوري إلى شريط الإشعارات بنجاح",
+      "تعذر إظهار الإشعار. تحقق من أذونات التنبيهات في هاتفك.",
+      "تخصيص نقاط الإنجاز",
+      "استعادة الافتراضي",
+      "حفظ التعديل",
+      "$value",
+      "كلمة المرور",
+      "تأكيد كلمة المرور",
+      "إلغاء",
+      "خطأ أثناء تصدير النسخة: $e",
+      "كلمة المرور غير صحيحة أو الملف تالف.",
+      "الملف المحدد ليس نسخة احتياطية صالحة لتطبيق أهداف الفاروق",
+      "تأكيد استعادة النسخة الاحتياطية",
+      "تم العثور على محتويات النسخة:\\n",
+      "إلغاء",
+      "استبدال البيانات",
+      "دمج البيانات",
+      "استبدال البيانات الحالية",
+      "ستحذف البيانات الحالية من الأقسام الموجودة في النسخة وتستعيد محتواها.",
+      "رجوع",
+      "استبدال",
+      "تم استعادة البيانات والملفات بنجاح",
+      "تعذر استيراد الملف. الصيغة غير متطابقة.",
+      "فشل استيراد النسخة: $e",
+      "إعادة تعيين المهام فقط",
+      "إلغاء",
+      "تأكيد مسح المهام",
+      "تم مسح ${res[\"deletedTasks\"]} مهمة يدوية بنجاح، مع الحفاظ الكامل على بيانات الجامعة والنادي والقرآن.",
+      "إعادة تعيين النظام الجامعي فقط",
+      "إلغاء",
+      "تأكيد مسح بيانات الجامعة",
+      "إعادة ضبط المصنع الكاملة",
+      "لتأكيد الإجراء، اكتب كلمة (مسح) في الحقل التالي:",
+      "اكتب \"مسح\" هنا",
+      "إلغاء التراجع",
+      "تأكيد المسح الشامل",
+      "تم مسح كافة البيانات وإعادة التطبيق إلى حالة المصنع النظيفة",
+      "SYSTEM CONFIGURATION // KERNEL PREFERENCES",
+      "إعدادات النظام والتحكم",
+      "المظهر والنظام البصري",
+      "تخصيص بيئة العرض ومستوى التباين وتكبير النصوص بما يناسب راحتك البصرية.",
+      "نمط الواجهة:",
+      "حجم الخط والنصوص:",
+      "معاينة حية: أهداف الفاروق - نظام الانضباط الأكاديمي",
+      "الأمان وقفل النظام",
+      "تشفير محلي صارم لحماية بياناتك الشخصية والدراسية من أي وصول غير مصرح.",
+      "رمز المرور الشخصي (PIN)",
+      "تغيير",
+      "تعطيل",
+      "فتح القفل بالبصمة الحيوية (Biometrics)",
+      "استخدام بصمة الإصبع أو الوجه المسجلة في جهازك",
+      "قفل فوري عند مغادرة التطبيق",
+      "طلب رمز المرور تلقائيًا عند الرجوع من الخلفية",
+      "مهلة القفل التلقائي",
+      "الوقت المسموح به قبل إعادة طلب رمز المرور",
+      "فوري",
+      "30 ثانية",
+      "دقيقة واحدة",
+      "5 دقائق",
+      "التنبيهات والمواعيد الذكية",
+      "جدولة تنبيهات محلية للمحاضرات والمهام والمواعيد دون الحاجة لأي اتصال بالإنترنت.",
+      "تفعيل التنبيهات المجدولة",
+      "التنبيه المسبق للمهام اليومية:",
+      "في الموعد تمامًا",
+      "قبل 10 دقائق",
+      "قبل 15 دقيقة",
+      "قبل 30 دقيقة",
+      "قبل ساعة",
+      "التنبيه المسبق للمحاضرات:",
+      "قبل 10 دقائق",
+      "قبل 15 دقيقة",
+      "قبل 30 دقيقة",
+      "قبل ساعة كاملة",
+      "تنبيه اقتراب تسليم التكاليف:",
+      "قبل 12 ساعة",
+      "قبل 24 ساعة (يوم)",
+      "قبل 48 ساعة (يومان)",
+      "أهداف الإنتاجية ونظام النقاط",
+      "ضبط المعايير الرياضية اليومية لحساب نقاط الخبرة ومعدل الانضباط الأكاديمي والبدني.",
+      "الهدف اليومي للنقاط (XP Target):",
+      "الحد الأدنى لاعتبار اليوم ناجحًا ومنضبطًا بنسبة 100%",
+      "50 نقطة",
+      "100 نقطة (افتراضي)",
+      "150 نقطة",
+      "200 نقطة",
+      "300 نقطة",
+      "الهدف اليومي لعدد المهام:",
+      "العدد المستهدف لإتمام المهام اليومية الأساسية",
+      "3 مهام",
+      "5 مهام (افتراضي)",
+      "7 مهام",
+      "10 مهام",
+      "البيانات والتخزين المحلي",
+      "كافة سجلاتك محفوظة محليًا 100% داخل مساحة التخزين الآمنة لجهازك دون إرسال أي بايت للسحابة.",
+      "خيارات إعادة التعيين الجزئية والآمنة:",
+      "ف",
+      "ALFAROUK // FUTURE COMMAND",
+      "الإصدار ${AppConstants.appVersion} (Build 1)",
+      "SYSTEM STATUS: OPERATIONAL",
+      "100% OFFLINE"
+    ]
+  },
+  {
+    "path": "lib/features/tasks/task_focus_screen.dart",
+    "lines": 119,
+    "sha256": "9c7764e1d37b75a5730aa56c8a8db49bed1e965ff9316ba72b58eb720fa740a7",
+    "symbols": [
+      "TaskFocusScreen",
+      "_TaskFocusScreenState"
+    ],
+    "uiLabels": [
+      "تعذّر حفظ جلسة التركيز. أعد المحاولة.",
+      "جلسة تركيز"
+    ]
+  },
+  {
+    "path": "lib/features/tasks/tasks_screen.dart",
+    "lines": 864,
+    "sha256": "b058693ba34f70430e3b6495cea029b1d53c6c1f421cd92eaff7c3760995b2da",
+    "symbols": [
+      "TaskFilterType",
+      "TasksScreen",
+      "_TasksScreenState"
+    ],
+    "uiLabels": [
+      "MISSION CONTROL // OPERATIONS",
+      "إدارة المهام والعمليات",
+      "البحث في العمليات والتصنيفات...",
+      "#$cat",
+      "لا توجد مهام مطابقة للبحث أو التصفية",
+      "يمكنك إنشاء مهمة جديدة أو إعادة ضبط فلاتر التصفية أعلاه.",
+      "$count",
+      "تأكيد حذف المهمة",
+      "إلغاء",
+      "حذف",
+      "// ${task.category}",
+      "${task.startTime} - ${task.endTime ?? \"\"}",
+      "${task.durationMinutes} د"
+    ]
+  },
+  {
+    "path": "lib/features/tasks/widgets/task_create_edit_dialog.dart",
+    "lines": 819,
+    "sha256": "d3f91da8d1b334c700124a1316280be78f73894de84bd4fa24ae2381f9c890ef",
+    "symbols": [
+      "TaskCreateEditDialog",
+      "_TaskCreateEditDialogState"
+    ],
+    "uiLabels": [
+      "تعذر حفظ المهمة: $e",
+      "تعارض زمني في الموعد",
+      "$message\\n\\nما الذي تفضل القيام به؟",
+      "تغيير التوقيت",
+      "تأكيد وحفظ رغم التعارض",
+      "OPERATION DOSSIER // EDITOR",
+      "عنوان المهمة *",
+      "مثال: حصة تدريب النادي أو مراجعة مادة الخوارزميات",
+      "التصنيف",
+      "التاريخ",
+      "نوع التوقيت",
+      "تعديل هذه المهمة والمواعيد القادمة",
+      "التكرار",
+      "نهاية التكرار",
+      "وقت البدء",
+      "المدة المقدرة",
+      "$_durationMinutes دقيقة",
+      "15 دقيقة",
+      "30 دقيقة",
+      "45 دقيقة",
+      "ساعة كاملة",
+      "ساعة ونصف",
+      "ساعتان",
+      "الأولوية",
+      "وزن الإنجاز",
+      "عادي (1)",
+      "مهم (2)",
+      "رئيسي (3)",
+      "التنبيه والإشعار",
+      "قبل $_reminderLeadMinutes دقيقة",
+      "بدون تنبيه",
+      "عند موعد البدء تمامًا",
+      "قبل 15 دقيقة",
+      "قبل 30 دقيقة",
+      "قبل ساعة واحدة",
+      "المهام الفرعية (${_subtasks.length}):",
+      "إضافة خطوة فرعية...",
+      "إلغاء"
+    ]
+  },
+  {
+    "path": "lib/features/university/course_grades_screen.dart",
+    "lines": 361,
+    "sha256": "b74082e9cdf651922546820376836dcf2ef5e628fca3b2671d42b3552183e468",
+    "symbols": [
+      "CourseGradeSheet",
+      "CourseGradesScreen"
+    ],
+    "uiLabels": [
+      "إعادة المحاولة",
+      "درجتك الحالية ${sheet.earned.toStringAsFixed(1)} / 100",
+      "جرّب درجة في النهائي",
+      "النتيجة المتوقعة",
+      "${total.toStringAsFixed(1)} من 100",
+      "وزن النهائي ${sheet.finalWeight}٪ · الدرجة المستهدفة ${sheet.target}",
+      "وزن التقييمات المتبقية ${sheet.ungradedWeight.toStringAsFixed(1)}٪",
+      "اسم التقييم"
+    ]
+  },
+  {
+    "path": "lib/features/university/screens/assignment_detail_screen.dart",
+    "lines": 428,
+    "sha256": "6a889147acb18cb94302dab0cf0653caee6ce47de2489ae7ff6e43180dae74ba",
+    "symbols": [
+      "AssignmentDetailScreen",
+      "_AssignmentDetailScreenState"
+    ],
+    "uiLabels": [
+      "تفاصيل التكليف",
+      "لم يتم العثور على التكليف أو تم حذفه",
+      "مقرر عام",
+      "مساحة عمل التكليف",
+      "تاريخ التسليم: ${AppDateUtils.formatArabicFullDate(assignment.deadline)}",
+      "+${assignment.points} نقطة",
+      "نسبة الإنجاز الفعلية",
+      "${_currentProgress.toInt()}%",
+      "0% (لم يبدأ)",
+      "50% (قيد العمل)",
+      "100% (مكتمل)",
+      "الملاحظات وإجراءات الموعد",
+      "تم تمديد موعد التسليم 3 أيام إضافية",
+      "تأكيد حذف التكليف",
+      "هل أنت متأكد من حذف تكليف \"${assignment.title}\" نهائيًا؟",
+      "إلغاء",
+      "حذف"
+    ]
+  },
+  {
+    "path": "lib/features/university/screens/course_detail_screen.dart",
+    "lines": 1185,
+    "sha256": "4029414452e0fd2b86cb5b856b166bac43bbd42a338741ec7ccf0ba7c467d6ab",
+    "symbols": [
+      "CourseDetailScreen",
+      "_CourseDetailScreenState"
+    ],
+    "uiLabels": [
+      "تعديل بيانات المقرر الدراسي",
+      "اسم المقرر *",
+      "رمز المقرر",
+      "اسم المحاضر / الدكتور",
+      "القاعة أو المعمل",
+      "إلغاء",
+      "خيارات حذف أو أرشفة المقرر",
+      "أنت على وشك حذف مقرر «${course.title}». كيف ترغب في التعامل مع بيانات هذا المقرر؟",
+      "إلغاء",
+      "أرشفة فقط",
+      "المقرر الدراسي",
+      "المقرر غير موجود أو تم حذفه",
+      "COURSE // ${course.code.isNotEmpty ? course.code : \"REGISTRY\"}",
+      "المحاضر: ${course.instructor}",
+      "الموقع: ${course.room}",
+      "الإنجاز العام: ${overallProgress.toInt()}%",
+      "أعمال: $totalCompleted/$totalItems • حضور: $attendedLectures/${courseLectures.length}",
+      "لا توجد تكاليف لهذا المقرر",
+      "أضف تكاليف وواجبات خاصة بمقرر «${course.title}».",
+      "الموعد: ${a.dueDate}",
+      "${a.progressPercentage}%",
+      "لا توجد مشاريع مسجلة لهذا المقرر",
+      "أضف مشاريع تطبيقية أو عملية خاصة بمقرر «${course.title}».",
+      "المراحل: ${p.completedMilestonesCount} / ${p.milestones.length}",
+      "${progress.toInt()}% إنجاز",
+      "لا توجد مواعيد أو محاضرات لهذا المقرر",
+      "جدول مواعيد المحاضرات الأسبوعية لمقرر «${course.title}».",
+      "المواعيد الأسبوعية المتكررة (${schedules.length})",
+      "لم تتم إضافة مواعيد أسبوعية متكررة لهذا المقرر بعد.",
+      "${sched.startTime} - ${sched.endTime}",
+      "(${sched.durationMinutes} دقيقة)",
+      "حذف الموعد المتكرر",
+      "هل ترغب في إزالة «${sched.title}» يوم ${sched.dayNameArabic} من جدول المقرر؟",
+      "إلغاء",
+      "سجل الحضور والمحاضرات الفعلية (${lectures.length})",
+      "${lec.startTime} - ${lec.endTime}",
+      "حذف سجل المحاضرة",
+      "هل ترغب في حذف سجل محاضرة «${lec.title}» بتاريخ ${lec.scheduledDate}؟",
+      "إلغاء"
+    ]
+  },
+  {
+    "path": "lib/features/university/screens/project_detail_screen.dart",
+    "lines": 540,
+    "sha256": "c080497d5f6401690007efa3e75f2adba8c6dc3753855a317136be8125e2a01b",
+    "symbols": [
+      "ProjectDetailScreen",
+      "_ProjectDetailScreenState"
+    ],
+    "uiLabels": [
+      "إضافة مرحلة جديدة للمشروع",
+      "عنوان المرحلة *",
+      "مثال: إعداد وثيقة المتطلبات أو التصميم",
+      "الوزن النسبي للمرحلة:",
+      "1 (عادي)",
+      "2 (متوسط)",
+      "3 (كبير)",
+      "إلغاء",
+      "مساحة عمل المشروع",
+      "لم يتم العثور على المشروع أو تم حذفه",
+      "مشروع شخصي / عام",
+      "مساحة عمل المشروع",
+      "موعد التسليم النهائي: ${AppDateUtils.formatArabicFullDate(project.deadline)}",
+      "+${project.points} نقطة",
+      "إجمالي الإنجاز في المشروع",
+      "${effectiveProgress.toInt()}%",
+      "لا توجد مراحل مسجلة. اضغط \"إضافة مرحلة\" للبدء.",
+      "الوزن النسبي: ${m.weight}",
+      "تأكيد حذف المشروع",
+      "هل أنت متأكد من حذف مشروع \"${project.title}\" ومراحله نهائيًا؟",
+      "إلغاء",
+      "حذف"
+    ]
+  },
+  {
+    "path": "lib/features/university/semester_archive_screen.dart",
+    "lines": 293,
+    "sha256": "824df3497740c476ea2e16eb2ede3d2f24c61f8582e343b50191780165529bce",
+    "symbols": [
+      "SemesterArchiveScreen",
+      "_SemesterArchiveScreenState"
+    ],
+    "uiLabels": [
+      "اعتماد الفترة",
+      "حفظ فصل في السجل",
+      "اسم الفصل",
+      "$startDay – $endDay",
+      "يُحفظ ملخص الحضور والدرجات الحالية للمقررات التي تختارها.",
+      "إلغاء",
+      "حفظ الفصل",
+      "تعذّر حفظ الفصل.",
+      "سجل الفصول السابقة",
+      "حفظ فصل سابق",
+      "تعذّر تحميل السجل. أعد المحاولة",
+      "لا توجد فصول محفوظة."
+    ]
+  },
+  {
+    "path": "lib/features/university/study_data.dart",
+    "lines": 69,
+    "sha256": "eb57278fd3cabffbd9943fb21006a4a6297325ef8cbf2f3c0f6d84cec8f3f33b",
+    "symbols": [
+      "StudyData"
+    ],
+    "uiLabels": [
+      "اختبار ${exam[",
+      "]}"
+    ]
+  },
+  {
+    "path": "lib/features/university/study_planner_screen.dart",
+    "lines": 882,
+    "sha256": "5129eb4d180e831618b67afcb83be2d68614d78cd626269500189044e5945196",
+    "symbols": [
+      "StudyPlannerScreen",
+      "_StudyPlannerScreenState"
+    ],
+    "uiLabels": [
+      "إلغاء",
+      "حفظ",
+      "] as String? ?? ",
+      "موعد اختبار",
+      "اسم الاختبار",
+      "وزن الاختبار من الدرجة النهائية (%)",
+      "الموضوعات، افصل بينها بفاصلة",
+      "مدة الاختبار بالدقائق",
+      "${AppDateUtils.formatDate(date)} · ${TimeOfDay.fromDateTime(date).format(context)}",
+      "حفظ",
+      "الوقت المتاح أقل من المطلوب بـ ${(blocks.length - count) * minutes} دقيقة.",
+      "${AppDateUtils.formatDate(date)} · ${TimeOfDay.fromDateTime(date).format(context)}",
+      "أكملت جميع الموضوعات.",
+      "إغلاق",
+      "أضف للجدول",
+      "مركز الدراسة",
+      "${AppDateUtils.formatDate(DateTime.parse(exam[",
+      "]} · $topic",
+      "خطّط المذاكرة",
+      "تعديل",
+      "منبّه الاختبار",
+      "حذف",
+      "يُحسب من نقاط التقدير والساعات التي أدخلتها.",
+      "أضف بطاقة",
+      "${due.length} بطاقة للمراجعة الآن",
+      "اضغط لإظهار الجواب",
+      "لا توجد تسليمات متبقية",
+      "${AppDateUtils.formatDate(deadline)} · ${estimates[id] ?? ",
+      "الغياب $missed من ${concluded.length} محاضرة منتهية · ${rate.toStringAsFixed(1)}٪"
+    ]
+  },
+  {
+    "path": "lib/features/university/university_screen.dart",
+    "lines": 2566,
+    "sha256": "2993dddbcc51f31430886de8ac1d87d28d35a4ccde908e7c8e106297070ff764",
+    "symbols": [
+      "UniversityScreen",
+      "_UniversityScreenState"
+    ],
+    "uiLabels": [
+      "COURSE REGISTRY // NEW_ENTRY",
+      "إضافة مقرر دراسي جديد",
+      "اسم المقرر *",
+      "رمز المقرر (مثال: CS202)",
+      "اسم الدكتور / الأستاذ",
+      "القاعة أو المعمل",
+      "إلغاء",
+      "تعديل المقرر الدراسي",
+      "اسم المقرر *",
+      "رمز المقرر",
+      "اسم المحاضر",
+      "القاعة أو المعمل",
+      "إلغاء",
+      "خيارات حذف أو أرشفة المقرر",
+      "أنت على وشك حذف مقرر «${course.title}». كيف ترغب في التعامل مع بيانات هذا المقرر؟",
+      "إلغاء",
+      "أرشفة فقط",
+      "تأكيد حذف المحاضرة",
+      "إلغاء",
+      "تم حذف الموعد الأسبوعي المتكرر بنجاح",
+      "حذف الموعد المتكرر",
+      "تم حذف المحاضرة بنجاح",
+      "تصدير تقرير الإنجاز الأكاديمي",
+      "اختر الفترة الزمنية للتقرير الأكاديمي الشامل:",
+      "آخر 7 أيام (هذا الأسبوع)",
+      "آخر 30 يوماً (هذا الشهر)",
+      "اليوم",
+      "فترة مخصصة",
+      "كامل الفصل الدراسي حتى اليوم",
+      "تعذر تصدير التقرير الأكاديمي: $e",
+      "ACADEMIC OPERATIONS // WORKSPACE",
+      "النظام الأكاديمي والجامعي",
+      "اليوم",
+      "مقرر عام",
+      "المحاضر: ${course.instructor}",
+      "${lec.startTime} - ${lec.endTime}",
+      "TIMETABLE // RECURRING_MATRIX",
+      "الجدول الأسبوعي المتكرر للفصل",
+      "تعديل",
+      "$count",
+      "تنبيه تعارض زمني: يوجد تداخل في مواعيد محاضرات يوم $dayName. يرجى مراجعة وتعديل التوقيت.",
+      "لا توجد محاضرات مجدولة ليوم $dayName",
+      "محاضرات يوم $dayName المتكررة (${daySchedules.length})",
+      "مقرر عام",
+      "المحاضر: ${sched.instructor.isNotEmpty ? sched.instructor : course.instructor}",
+      "${sched.startTime} - ${sched.endTime}",
+      "(${sched.durationMinutes} دقيقة)",
+      "حذف موعد المحاضرة المتكرر",
+      "إلغاء",
+      "لا توجد مقررات دراسية مسجلة",
+      "أضف موادك الدراسية لهذا الفصل لمتابعة الحضور والمشاريع.",
+      "المقررات الدراسية (${state.courses.length})",
+      "المحاضر: ${course.instructor}",
+      "الموقع: ${course.room}",
+      "$courseLectures محاضرات • $courseAssignments تكاليف • $courseProjects مشاريع",
+      "لا توجد تكاليف أو واجبات حاليًا",
+      "أضف تكاليفك الجامعية لتتبع مواعيد التسليم ونسب الإنجاز.",
+      "لا توجد عناصر في هذا الفلتر المحدد",
+      "مقرر عام",
+      "الموعد: ${assignment.dueDate}",
+      "${assignment.progressPercentage}% إنجاز",
+      "لا توجد مشاريع مسجلة حاليًا",
+      "المشاريع تتيح تتبع مراحل العمل الجماعي والتخرج بأوزان دقيقة.",
+      "لا توجد عناصر في هذا الفلتر المحدد",
+      "مشروع عام",
+      "المراحل: ${project.completedMilestonesCount} / ${project.milestones.length}",
+      "${progress.toInt()}% إنجاز"
+    ]
+  },
+  {
+    "path": "lib/features/university/widgets/absence_excuse_button.dart",
+    "lines": 74,
+    "sha256": "c027ee4343bb52b4f0a787b25b5fca9d9890d092d416b6e2310dce26f96f4b4e",
+    "symbols": [
+      "AbsenceExcuseButton"
+    ],
+    "uiLabels": [
+      "عذر الغياب",
+      "سبب الغياب",
+      "إلغاء",
+      "إزالة العذر",
+      "حفظ",
+      "تعذّر حفظ عذر الغياب."
+    ]
+  },
+  {
+    "path": "lib/features/university/widgets/academic_create_dialogs.dart",
+    "lines": 1712,
+    "sha256": "e6d9a3916473c32884886f63b81d7c596edd05293c94ab618d2ae9935a7445f7",
+    "symbols": [
+      "LectureCreateDialog",
+      "_LectureCreateDialogState",
+      "LectureEditDialog",
+      "_LectureEditDialogState",
+      "AssignmentCreateDialog",
+      "_AssignmentCreateDialogState",
+      "AssignmentEditDialog",
+      "_AssignmentEditDialogState",
+      "ProjectCreateDialog",
+      "_ProjectCreateDialogState",
+      "ProjectEditDialog",
+      "_ProjectEditDialogState",
+      "LectureScheduleCreateEditDialog",
+      "_LectureScheduleCreateEditDialogState",
+      "SemesterDatesDialog",
+      "_SemesterDatesDialogState"
+    ],
+    "uiLabels": [
+      "يرجى إدخال عنوان المحاضرة",
+      "مقرر دراسي عام",
+      "تعذر حفظ المحاضرة: $e",
+      "إضافة محاضرة لتاريخ محدد",
+      "اسم المقرر",
+      "اسم المقرر *",
+      "عنوان المحاضرة *",
+      "مثال: المحاضرة 4: هياكل البيانات",
+      "اسم الدكتور",
+      "رقم القاعة",
+      "تاريخ المحاضرة",
+      "وقت المحاضرة",
+      "ملاحظات وتفاصيل المحاضرة",
+      "إلغاء",
+      "يرجى إدخال عنوان المحاضرة",
+      "تعذر تعديل المحاضرة: $e",
+      "تعديل المحاضرة",
+      "اسم المقرر *",
+      "عنوان المحاضرة *",
+      "القاعة أو المعمل",
+      "تاريخ المحاضرة",
+      "وقت المحاضرة",
+      "ملاحظات",
+      "إلغاء",
+      "يرجى إدخال عنوان التكليف",
+      "تعذر حفظ التكليف: $e",
+      "إضافة تكليف أو واجب جديد",
+      "اسم المقرر",
+      "اسم المقرر *",
+      "ما هو التكليف؟ *",
+      "مثال: حل مسائل الفصل الثالث",
+      "ملاحظات أو تفاصيل إضافية",
+      "تاريخ التسليم",
+      "إلغاء",
+      "يرجى إدخال عنوان التكليف",
+      "تعذر تعديل التكليف: $e",
+      "تعديل التكليف الدراسي",
+      "اسم المقرر *",
+      "عنوان التكليف *",
+      "تفاصيل وملاحظات",
+      "تاريخ التسليم",
+      "إلغاء",
+      "يرجى إدخال عنوان المشروع",
+      "البحث وتحليل المتطلبات",
+      "التصميم والتخطيط المعماري",
+      "التنفيذ البرمجي",
+      "الاختبار والتسليم النهائي",
+      "تعذر حفظ المشروع: $e",
+      "إضافة مشروع دراسي أو تطبيقي",
+      "اسم المقرر",
+      "اسم المقرر *",
+      "ما هو المشروع؟ *",
+      "مثال: نظام إدارة العيادات الطبية",
+      "وصف ومجال المشروع",
+      "موعد التسليم النهائي",
+      "إلغاء",
+      "يرجى إدخال عنوان المشروع",
+      "تعذر تعديل المشروع: $e",
+      "تعديل المشروع",
+      "اسم المقرر *",
+      "عنوان المشروع *",
+      "وصف ومجال المشروع",
+      "موعد التسليم النهائي",
+      "إلغاء",
+      "يرجى إدخال عنوان أو مسمى المحاضرة",
+      "تنبيه تعارض زمني",
+      "تعديل الوقت",
+      "متابعة الحفظ",
+      "تعذر حفظ جدول المحاضرة: $e",
+      "يوم المحاضرة الأسبوعي *",
+      "اسم المقرر",
+      "اسم المقرر *",
+      "عنوان أو موضوع المحاضرة *",
+      "مثال: هياكل البيانات والخوارزميات",
+      "اسم المحاضر",
+      "القاعة أو المعمل",
+      "وقت البدء",
+      "مدة المحاضرة",
+      "60 دقيقة",
+      "90 دقيقة (ساعة ونصف)",
+      "120 دقيقة (ساعتان)",
+      "180 دقيقة (3 ساعات)",
+      "ملاحظات إضافية",
+      "إلغاء",
+      "تعذر حفظ إعدادات الفصل الدراسي: $e",
+      "تحديد حدود الفصل الدراسي",
+      "تاريخ بداية الفصل الدراسي",
+      "تاريخ نهاية الفصل الدراسي",
+      "تقييد الجدول بالفصل الدراسي فقط",
+      "إخفاء المحاضرات المتكررة قبل بداية أو بعد نهاية الفصل الدراسي",
+      "مسح التحديد",
+      "إلغاء"
+    ]
+  },
+  {
+    "path": "lib/features/university/widgets/lecture_completion_dialog.dart",
+    "lines": 273,
+    "sha256": "900c8582de1e4a6938b84b9fe525f9dedd024682b797a070d70387b624516e91",
+    "symbols": [
+      "LectureCompletionDialog",
+      "_LectureCompletionDialogState"
+    ],
+    "uiLabels": [
+      "يمكن تسجيل الحضور خلال وقت المحاضرة فقط.",
+      "تعذر حفظ الحضور.",
+      "البحث وتحليل المتطلبات",
+      "التنفيذ البرمجي",
+      "الاختبار والتسليم النهائي",
+      "متابعة ما بعد المحاضرة",
+      "تم تسجيل حضور وإكمال \"${widget.lecture.title}\" بنجاح.",
+      "هل توجد تكاليف أو واجبات لهذه المحاضرة؟",
+      "نعم، يوجد تكليف (واجب أكاديمي)",
+      "عنوان التكليف",
+      "نعم، يوجد مشروع تطبيقي",
+      "عنوان المشروع",
+      "لا يوجد شيء حاليًا"
+    ]
+  },
+  {
+    "path": "lib/main.dart",
+    "lines": 18,
+    "sha256": "1b8bc1a0b7f7a9ae025b8d8409c4556f3af8cf5e33a714606383eabbe198bff3",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/achievement_model.dart",
+    "lines": 105,
+    "sha256": "6561070193c941d05316baf8fd6f59f840aa747254036273b96667361a706752",
+    "symbols": [
+      "AchievementModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/activity_log_model.dart",
+    "lines": 77,
+    "sha256": "dcb581a9b9b85cb680578bca1c692f66c74c8b1a804b0fef763b42665a0e2e9b",
+    "symbols": [
+      "ActivityLogModel"
+    ],
+    "uiLabels": [
+      "] as String? ?? "
+    ]
+  },
+  {
+    "path": "lib/models/app_settings_model.dart",
+    "lines": 252,
+    "sha256": "8ee3084cdb13299a8ece1882c7d41e3cc6c684a0bbc67dc70d9ff0e1066785e8",
+    "symbols": [
+      "AppSettingsModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/assignment_model.dart",
+    "lines": 165,
+    "sha256": "e25058ac91042a441144f437391c185652fbe4b9bb71479ef1a5d40bbf20b8a3",
+    "symbols": [
+      "AssignmentStatus",
+      "AssignmentModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_body_measurement_model.dart",
+    "lines": 148,
+    "sha256": "63ae96321d400111ac3bc54cc78b36d716867a72d6e54a912b9eb5586f96b934",
+    "symbols": [
+      "ClubBodyMeasurement"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_exercise_model.dart",
+    "lines": 197,
+    "sha256": "d48cab2a46ed710e0fc3e83241bc93decb93f7a0cb1ea3fa70019bed2cde0d91",
+    "symbols": [
+      "ClubMuscleGroup",
+      "ClubEquipment",
+      "ClubExerciseCategory",
+      "ClubExercise"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_goal_model.dart",
+    "lines": 154,
+    "sha256": "023c2f828820a24f7ab405685474b45585ac9319564cd6c714485ea0bd239d22",
+    "symbols": [
+      "ClubGoalType",
+      "ClubFitnessGoal"
+    ],
+    "uiLabels": [
+      "] as String? ?? "
+    ]
+  },
+  {
+    "path": "lib/models/club/club_meal_model.dart",
+    "lines": 149,
+    "sha256": "faccf217511faede6e1293c3b3028751bcb23d8cca7056d38bd61c2d8ffa0f59",
+    "symbols": [
+      "FoodMeasure",
+      "FoodBasis",
+      "IngredientPortion",
+      "ClubMealPart",
+      "ClubSavedMeal",
+      "ClubMealTotals"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_nutrition_model.dart",
+    "lines": 367,
+    "sha256": "c123a9cda2f81b19f4f07aae520b2a3631b49992f5ef52ba840e8fac17f0101e",
+    "symbols": [
+      "ClubMealType",
+      "ClubNutritionTarget",
+      "ClubFoodItem",
+      "ClubFoodLog"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_personal_record_model.dart",
+    "lines": 131,
+    "sha256": "c95e1d5a16c33235e1a452de981d02b2a4612b1b9a52fc1b0bcf5356dd0b6775",
+    "symbols": [
+      "ClubRecordType",
+      "ClubPersonalRecord"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_plan_model.dart",
+    "lines": 264,
+    "sha256": "411f6b08681e1a19e871665fa1eb2bee0c65a3a654f409cb9bd9e2101e0f4f8b",
+    "symbols": [
+      "ClubSplitType",
+      "ClubPlanDay",
+      "ClubPlan"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_set_model.dart",
+    "lines": 151,
+    "sha256": "6924c855c3584202764b22641233bb1e2bccf6a4b69e9f1acdde26716316132a",
+    "symbols": [
+      "ClubExerciseSet"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_supplement_model.dart",
+    "lines": 208,
+    "sha256": "131cdb0d2d94784ef0593a56e05b188394e726e2594214a83e7f998067727413",
+    "symbols": [
+      "ClubSupplement"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/club/club_workout_session_model.dart",
+    "lines": 364,
+    "sha256": "b7b239d1ad09b64a4970ca3686a1478dbd6ff66ed1aaef7d2368f47ea2a0c2b8",
+    "symbols": [
+      "ClubSessionStatus",
+      "ClubSessionExercise",
+      "ClubWorkoutSession"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/course_model.dart",
+    "lines": 69,
+    "sha256": "c33c30a1b865ccb64eff6d5f3b6d615bf1e440c552fe07fa8b0e3cfea7f63cf8",
+    "symbols": [
+      "CourseModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/daily_snapshot_model.dart",
+    "lines": 56,
+    "sha256": "69164a80b3ab2ac7ede52903c843c58e6deda52f9671dd199904c32397e6fbb3",
+    "symbols": [
+      "DailySnapshotModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/learning_model.dart",
+    "lines": 656,
+    "sha256": "36f93bf746cf352c522c5a7357d04a4565f627827e4c604969c4871b36cb6e02",
+    "symbols": [
+      "LearningKind",
+      "LearningLesson",
+      "LearningLevel",
+      "LearningItem",
+      "LearningAssignment",
+      "LearningData",
+      "LearningStudySlot",
+      "LearningSubject",
+      "LearningPractice",
+      "LearningPath",
+      "LearningSpecialization"
+    ],
+    "uiLabels": [
+      "الدرس ${i + 1}"
+    ]
+  },
+  {
+    "path": "lib/models/lecture_model.dart",
+    "lines": 176,
+    "sha256": "095c1de01d842cba9ce43e99d6a5a95980058f9713d5902803ca8e89e018c89c",
+    "symbols": [
+      "LectureAttendance",
+      "LectureModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/lecture_schedule_model.dart",
+    "lines": 198,
+    "sha256": "f8dca99ab4b5a53af6f3831734d74f707a5ba7b3e934fa37e20878e833b5f869",
+    "symbols": [
+      "LectureScheduleModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/project_model.dart",
+    "lines": 276,
+    "sha256": "86ced2625222dcd96f8d86f1c4d17bd8b7b3dbc9e461306e4fd50560fcb45e21",
+    "symbols": [
+      "ProjectMilestoneModel",
+      "ProjectModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/quran_record_model.dart",
+    "lines": 250,
+    "sha256": "f55b337c35bbf0f180f01de0688be93b980b649a72726caba93aaff9ff9ec738",
+    "symbols": [
+      "QuranRating",
+      "QuranRecordModel"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/quran_surah_model.dart",
+    "lines": 49,
+    "sha256": "279e023e3774cb970fdcfb6311fc3d2663541d9f64286cf87d50871cfc590996",
+    "symbols": [
+      "QuranSurah"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/reward_ledger_model.dart",
+    "lines": 59,
+    "sha256": "37363852b56918c6e55c0fcde48729548fcc50cd2f7638409f84d9f6b93b30f0",
+    "symbols": [
+      "RewardSourceType",
+      "RewardLedgerEntry"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/specialization_progress.dart",
+    "lines": 117,
+    "sha256": "5280c33feb0c756da1a6ff8b65da07f22d75f2f643e17aebcffdf8d6cb7b80bb",
+    "symbols": [
+      "LearningUnitProgress",
+      "SpecializationProgress"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/models/task_model.dart",
+    "lines": 417,
+    "sha256": "6a997e621861b5877e418848bc4bce965e9cf2d7fe0ec9248c09770d091b76a2",
+    "symbols": [
+      "TaskPriority",
+      "TaskStatus",
+      "RecurrenceType",
+      "SubtaskItem",
+      "TaskModel"
+    ],
+    "uiLabels": [
+      "] ?? "
+    ]
+  },
+  {
+    "path": "lib/services/backup_encryption.dart",
+    "lines": 71,
+    "sha256": "f971e069c14a7261948ab552d7ea46ca370577025dc6a14aa1585e929f746d1c",
+    "symbols": [
+      "BackupEncryption"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/club_offline_coach_service.dart",
+    "lines": 142,
+    "sha256": "622d57135e7dce18883f4642491877dc1f9e7a209166a5b6da310971a6bd1993",
+    "symbols": [
+      "ClubCoachRecommendation",
+      "ClubOfflineCoachService"
+    ],
+    "uiLabels": [
+      "عجز في استهلاك البروتين اليومي",
+      "اكتمل الهدف اليومي للبروتين",
+      "تنبيه الاستشفاء العضلي والجهاز العصبي",
+      "الانضباط الأسبوعي",
+      "الترطيب وتدفق الدم العضلي",
+      "الاستمرارية في الكرياتين",
+      "تطبيق زيادة الحمل التدريجي (Overload)"
+    ]
+  },
+  {
+    "path": "lib/services/club_pdf_report_service.dart",
+    "lines": 312,
+    "sha256": "fcdabd20dae0333c7dec7ae9bd51dde3af47da90f071810816607a6d292d98e7",
+    "symbols": [
+      "ClubPdfReportService",
+      "_ClubDay",
+      "_ReportedSession"
+    ],
+    "uiLabels": [
+      "تقرير النادي اليومي"
+    ]
+  },
+  {
+    "path": "lib/services/comparison_service.dart",
+    "lines": 348,
+    "sha256": "6f885f9640651c57c739198b1bcff8c6b1e7479a49f597432d580f73d8b5016a",
+    "symbols": [
+      "TrendDirection",
+      "PeriodMetrics",
+      "ComparisonReport",
+      "ComparisonService"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/insights_engine.dart",
+    "lines": 162,
+    "sha256": "b00df5c2c06380e03940c954f7a163a30674da53979cf5d4c9f997ae18d2365d",
+    "symbols": [
+      "RuleInsight",
+      "InsightsEngine"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/learning_store.dart",
+    "lines": 143,
+    "sha256": "069089a6d126d9779f34660a2b2937af309b490616a203d4efb681a6a7aa40ec",
+    "symbols": [
+      "LearningStore",
+      "LearningReminderService"
+    ],
+    "uiLabels": [
+      "التعلّم · ${item.title}",
+      "تكليف · ${assignment.title}",
+      "دراسة التخصص · ${spec.title}",
+      "${task.isProject ? "
+    ]
+  },
+  {
+    "path": "lib/services/lecture_occurrences.dart",
+    "lines": 105,
+    "sha256": "13f297b1758c04c894d0467dea2e4f5e9b1d03a9a45b83a2966bd7a48a7f84e6",
+    "symbols": [
+      "LectureOccurrences"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/notification_service.dart",
+    "lines": 415,
+    "sha256": "7000bdf0f3ceecf8895a237d088ec45c55b2840416020a0f85cd85a9f73071c2",
+    "symbols": [
+      "NotificationService"
+    ],
+    "uiLabels": [
+      "${task.category}: ${task.title}",
+      "محاضرة قادمة: ${lecture.title}",
+      "موعد نهائي لتكليف: ${assignment.title}",
+      "اختبار منبّه أهداف الفاروق",
+      "أهداف الفاروق // فحص التنبيهات"
+    ]
+  },
+  {
+    "path": "lib/services/pdf_report_service.dart",
+    "lines": 167,
+    "sha256": "27cfe707422e6c3cd9bfaf6d1926542516250b4aa29bb007cb5e31f691deb311",
+    "symbols": [
+      "PdfReportService"
+    ],
+    "uiLabels": [
+      "تقرير الأداء الأسبوعي",
+      "مقارنة الأداء الشخصي"
+    ]
+  },
+  {
+    "path": "lib/services/progress_calculator.dart",
+    "lines": 127,
+    "sha256": "8f4a32861c06e92e896724002fa627b7a7c83b2f6736964d893a479412bd3284",
+    "symbols": [
+      "DailyProgressScore",
+      "ProgressCalculator"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/quran_pdf_report_service.dart",
+    "lines": 191,
+    "sha256": "3859434a3dbb76ac9c2256ab0171006e6f3d8395c2b6d6a67608568a71858f7f",
+    "symbols": [
+      "QuranDailyReport",
+      "QuranPdfReportService"
+    ],
+    "uiLabels": [
+      "سجل الحفظ والمراجعة"
+    ]
+  },
+  {
+    "path": "lib/services/quran_review_reminders.dart",
+    "lines": 113,
+    "sha256": "7566616030b2cb6be2545c42cc9ea1810c4132e942e6719b862202baefb7f8a3",
+    "symbols": [
+      "QuranReviewReminders"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/reminder_store.dart",
+    "lines": 286,
+    "sha256": "002803f6374d906c7216a59ea54513aa997a5656adbfab526859f907741f9269",
+    "symbols": [
+      "DailyReminder",
+      "ReminderStore"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/report_layout.dart",
+    "lines": 358,
+    "sha256": "8241c65378f67e31da04e020d9a2dad7b7645513a27132530eb4d3ee7c604209",
+    "symbols": [
+      "ReportLayout"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/scheduling_service.dart",
+    "lines": 120,
+    "sha256": "539af9c4df340dadcaffd95cb34c9035c93a3639ec1702d35c1f4a95822e2ab6",
+    "symbols": [
+      "ConflictCheckResult",
+      "SchedulingService"
+    ],
+    "uiLabels": [
+      "محاضرة: ${lecture.title}"
+    ]
+  },
+  {
+    "path": "lib/services/task_recurrence.dart",
+    "lines": 26,
+    "sha256": "7ddb9bb6d8dca18197a1c86590469e3c7cb119929e5c1afa4a5017fa84d666dc",
+    "symbols": [
+      "TaskRecurrence"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/services/unified_task_sync_service.dart",
+    "lines": 584,
+    "sha256": "fcbf246c86b464c74f8df130d78e7dfabe47b9de9a6ee55ed725039e6bd9676e",
+    "symbols": [
+      "UnifiedTaskSyncService"
+    ],
+    "uiLabels": [
+      "محاضرة: ${course?.title ?? lecture.title}",
+      "واجب: ${assignment.title}",
+      "مشروع: ${project.title}"
+    ]
+  },
+  {
+    "path": "lib/services/university_pdf_report_service.dart",
+    "lines": 98,
+    "sha256": "f831cb5b51e7394cbf1334342a99e8cc59db270db01be645ad56ad229db01070",
+    "symbols": [
+      "UniversityPdfReportService"
+    ],
+    "uiLabels": [
+      "ملخص الجامعة"
+    ]
+  },
+  {
+    "path": "lib/services/workout_coaching.dart",
+    "lines": 40,
+    "sha256": "8fb3f5003c798debb8bb6d9ea612f680e59c523a68d0a42ccbadac14a4a0d2b7",
+    "symbols": [
+      "WorkoutCoaching"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/cyber_badge.dart",
+    "lines": 84,
+    "sha256": "8826d3878d43cf71526b9a855c1d66508cf221cb838fdd0552e9f806fbe29395",
+    "symbols": [
+      "CyberBadge"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/cyber_button.dart",
+    "lines": 160,
+    "sha256": "d4b7a2bffa45b13a907e5dde172e8017b65bd6ce698a721469f72045ed3b2021",
+    "symbols": [
+      "CyberButtonVariant",
+      "CyberButton",
+      "_CyberButtonState"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/cyber_card.dart",
+    "lines": 35,
+    "sha256": "0a7720019f58ef59bf7d0eb31742c9081228d8c4986d26ef8fdba2b4501481a7",
+    "symbols": [
+      "CyberCard"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/cyber_hud_dial.dart",
+    "lines": 233,
+    "sha256": "86d262776fe08685bf95f4da675e85258972279cb97ff7e898ecfbd655a54b74",
+    "symbols": [
+      "CyberHudDial",
+      "_HudDialPainter"
+    ],
+    "uiLabels": [
+      "${animatedValue.toInt()}%"
+    ]
+  },
+  {
+    "path": "lib/widgets/cyber_panel.dart",
+    "lines": 234,
+    "sha256": "fb6694ce50b1b48d21284b2c8e5753993ee0babe416b5a4ad2836c51359c79be",
+    "symbols": [
+      "CyberPanel",
+      "_CyberPanelState",
+      "_TacticalBracketPainter"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/cyber_progress_bar.dart",
+    "lines": 206,
+    "sha256": "6ff82229acb45a2bfcd797f3acd13ae378083c7caf69d912b2a11989ce819ffb",
+    "symbols": [
+      "CyberLinearProgress",
+      "CyberSegmentedBar",
+      "CyberProgressRing"
+    ],
+    "uiLabels": [
+      "${percentage.toStringAsFixed(1)}%",
+      "${percentage.toStringAsFixed(0)}%"
+    ]
+  },
+  {
+    "path": "lib/widgets/empty_state.dart",
+    "lines": 126,
+    "sha256": "e20e126668645e528da8b564bddafec06f2d5d8a44aa33213988c89f43d69fd5",
+    "symbols": [
+      "EmptyStateWidget"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "lib/widgets/tactical_bottom_nav.dart",
+    "lines": 223,
+    "sha256": "54cf2e9f24f3005c8b1e29f656f1218bc216ab0c18995f6c62627dc1d4554e8c",
+    "symbols": [
+      "TacticalBottomNav",
+      "_NavDestination",
+      "_NavButton"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/activity_log_test.dart",
+    "lines": 76,
+    "sha256": "e58e38f10c688cb3ffccfbdee851b5398dcca156298cd72bd068308c93e9d811",
+    "symbols": [],
+    "uiLabels": [
+      "مذاكرة الذكاء الاصطناعي",
+      "مهمة 1",
+      "محاضرة برمجة",
+      "حفظ سورة الكهف"
+    ]
+  },
+  {
+    "path": "test/unit/attendance_regression_test.dart",
+    "lines": 177,
+    "sha256": "36a678fccd389fcd7a0ab44e2d00c1d1deb1609139b83f83c45bca284c2b0c36",
+    "symbols": [],
+    "uiLabels": [
+      "الرياضيات",
+      "المحاضرة الأولى"
+    ]
+  },
+  {
+    "path": "test/unit/backup_test.dart",
+    "lines": 89,
+    "sha256": "698892b70d4729e4242c89e651450585b52fe2a01db86d7eb004abba8c739dc7",
+    "symbols": [],
+    "uiLabels": [
+      "الرياضيات",
+      "محاضرة"
+    ]
+  },
+  {
+    "path": "test/unit/calendar_test.dart",
+    "lines": 48,
+    "sha256": "e7b52a1796c7564a1476ef97e4c0a04eda783b7ea42b643370a7cce7037af861",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/club_module_test.dart",
+    "lines": 725,
+    "sha256": "04189cbed4747cb1e6e78cc2cef65ea4de3d3c350e35d9c010c8e08a14fa0881",
+    "symbols": [],
+    "uiLabels": [
+      "رفع بنش برس 100 كغ",
+      "نسبة دهون 12%",
+      "رفع ديدلفت 150 كغ"
+    ]
+  },
+  {
+    "path": "test/unit/comparison_test.dart",
+    "lines": 220,
+    "sha256": "16cf81c3da7b9fc9fe3365479a8c15550367932aed61da05fd2dd1d37d2c9918",
+    "symbols": [],
+    "uiLabels": [
+      "مهمة 1",
+      "مهمة 2",
+      "مهمة 3",
+      "مهمة 4",
+      "مهمة سابقة 1",
+      "مهمة سابقة 2",
+      "مهمة سابقة 3",
+      "مهمة سابقة 4"
+    ]
+  },
+  {
+    "path": "test/unit/cyber_update_test.dart",
+    "lines": 241,
+    "sha256": "9f21d2e64b68bc81aff78dcceafcf270fcfad36581e481e7fd0c60578cf008bc",
+    "symbols": [],
+    "uiLabels": [
+      "رياضيات"
+    ]
+  },
+  {
+    "path": "test/unit/daily_snapshot_database_test.dart",
+    "lines": 103,
+    "sha256": "7259ba5cb832317dc00676d1f9fef67c316a657e84c9c8fc80622f3bb1d46d31",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/exercise_separation_test.dart",
+    "lines": 85,
+    "sha256": "f93cc3fceb80d95b26be969bd3dee9ec89018a0538d292957ebe8e47b406adb1",
+    "symbols": [],
+    "uiLabels": [
+      "تمرين سابق",
+      "تمرين",
+      "دراسة"
+    ]
+  },
+  {
+    "path": "test/unit/foundation_upgrade_test.dart",
+    "lines": 209,
+    "sha256": "2771724b3c74b85570bd2b96d4e447c7a1d56d1c7e65555ab762471ec5069de8",
+    "symbols": [],
+    "uiLabels": [
+      "مذاكرة",
+      "مراجعة"
+    ]
+  },
+  {
+    "path": "test/unit/insights_test.dart",
+    "lines": 97,
+    "sha256": "e16b862d2d7a49a395451dafb7dc85435120e85d6ea3707c90706d524928dd2f",
+    "symbols": [],
+    "uiLabels": [
+      "مهمة 1",
+      "مهمة 2",
+      "نادي يوم الأحد",
+      "نادي يوم الثلاثاء",
+      "نادي يوم الخميس"
+    ]
+  },
+  {
+    "path": "test/unit/learning_test.dart",
+    "lines": 493,
+    "sha256": "dc82c67049164af54f24a8d62e2f82bdbcd14fa54adf36604bcefb9e9500a86f",
+    "symbols": [],
+    "uiLabels": [
+      "كورس البرمجة",
+      "الألمانية",
+      "A1",
+      "مقدمة",
+      "A1",
+      "سابق",
+      "A2",
+      "الألمانية",
+      "B1",
+      "حلقة مفيدة",
+      "مرفوض",
+      "تطبيق عملي",
+      "مهمتي السابقة",
+      "لغة",
+      "A1",
+      "تمرين مستوى",
+      "عام",
+      "بودكاستي"
+    ]
+  },
+  {
+    "path": "test/unit/master_refinement_test.dart",
+    "lines": 362,
+    "sha256": "dc3dfc876e8cc8151db646be52c40a266f7ba2b8443976fa7e0ad4b5fce73df5",
+    "symbols": [],
+    "uiLabels": [
+      "مهمة شخصية تجريبية",
+      "هندسة البرمجيات",
+      "مهمة قراءة",
+      "شبكات الحاسوب"
+    ]
+  },
+  {
+    "path": "test/unit/notification_regression_test.dart",
+    "lines": 498,
+    "sha256": "bef25390d0df94ad0c2f1381c6c7bf921725c2c06ce9bb76e86ea6dcc53492fc",
+    "symbols": [],
+    "uiLabels": [
+      ": call.arguments[",
+      "قديم",
+      ": ",
+      "مشروع عملي",
+      "التخصص",
+      "مسار",
+      "مادة",
+      "درس",
+      ": call.arguments[",
+      "كورس",
+      "الدرس",
+      "تطبيق",
+      "مهمة تجريبية",
+      "رياضيات",
+      "رياضيات",
+      "رياضيات"
+    ]
+  },
+  {
+    "path": "test/unit/pdf_reports_test.dart",
+    "lines": 375,
+    "sha256": "bec60f812e3e8f62416044f896edd06cd639023d8c8c5cf875ae45ef00513126",
+    "symbols": [],
+    "uiLabels": [
+      "الرياضيات التطبيقية",
+      "هندسة البرمجيات",
+      "حل مسائل النمذجة الرياضية",
+      "كتابة وثيقة المتطلبات",
+      "منصة متابعة أكاديمية",
+      "مقارنة فترتين مخصصتين",
+      "حل المسائل",
+      "مراجعة الدرس",
+      "رفع القرفصاء إلى 80 كغ"
+    ]
+  },
+  {
+    "path": "test/unit/progress_calculator_test.dart",
+    "lines": 175,
+    "sha256": "553b6b69af3d913802502ddb871a6d6938096a81e198227e5a6ba3fbc2e84d41",
+    "symbols": [],
+    "uiLabels": [
+      "النادي الرياضي",
+      "محاضرة 1",
+      "محاضرة 2",
+      "محاضرة 3",
+      "تكليف الخوارزميات",
+      "مهمة شخصية",
+      "المهمة أ",
+      "المهمة ب"
+    ]
+  },
+  {
+    "path": "test/unit/quran_cycle_test.dart",
+    "lines": 279,
+    "sha256": "04f3d0319b35c2f8950df8acc532664510984f7e92e0fc6d02c1dca0971953dd",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/quran_log_test.dart",
+    "lines": 302,
+    "sha256": "e18f02f9b78ee69b69d9627ff2c21207779b369ab454d8c12b1ee9a0cce48f67",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/quran_module_test.dart",
+    "lines": 147,
+    "sha256": "b0cedfdface472925dd2843486f897eb608e593c0a1bebd276722fa7b2699b37",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/scheduling_test.dart",
+    "lines": 146,
+    "sha256": "49f83daec4a44e8527da6136e2783a30b99aad3f3d4f28676e86230142d8e868",
+    "symbols": [],
+    "uiLabels": [
+      "النادي الرياضي",
+      "النادي الرياضي",
+      "مراجعة ملاحظات المحاضرة",
+      "الخوارزميات المتقدمة"
+    ]
+  },
+  {
+    "path": "test/unit/security_test.dart",
+    "lines": 92,
+    "sha256": "d7dfdee58a107be57d9d15123058b2f7e8279620edc1c13a2e53bda606259da9",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/semester_archive_test.dart",
+    "lines": 70,
+    "sha256": "ec57a92463d108fbee8bfa79649a21ca1cf9f28c126aa1163347a25e75c8bfbb",
+    "symbols": [],
+    "uiLabels": [
+      "رياضيات",
+      "الجبر",
+      "مقرر محدث"
+    ]
+  },
+  {
+    "path": "test/unit/settings_system_test.dart",
+    "lines": 107,
+    "sha256": "c6e8eea38c22987357a7dc76b5f384e8ccb39fc0d05e6526acaf85aa57ead5a8",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "test/unit/specialization_test.dart",
+    "lines": 619,
+    "sha256": "9f22fffd379a82ed9bef8d4024a3065552c4a8e17092fd5e21b01f634811f9fe",
+    "symbols": [],
+    "uiLabels": [
+      "مادة $id",
+      "درس $i",
+      "الأمن السيبراني",
+      "السجل الأصلي",
+      "مسار",
+      "الألمانية",
+      "A1",
+      "سجل قديم",
+      "شبكات",
+      "أساسيات",
+      "تطبيق",
+      "جديد",
+      "مسار",
+      "كورس مرتبط",
+      "مسار",
+      "أول",
+      "ثان",
+      "مسار",
+      "متقدم",
+      "مسار",
+      "مشروع",
+      "اسم جديد",
+      "مسار معدل",
+      "تخصص معدل",
+      "ثاني",
+      "مسار متكامل لتعلم الشبكات وأمن المعلومات",
+      "مشروع عملي للتأكد من إتقان المواد",
+      "سجل تطوير محفوظ"
+    ]
+  },
+  {
+    "path": "test/unit/subject_comparison_test.dart",
+    "lines": 94,
+    "sha256": "c8557edd3b37387b9774ffa102741ed1fe990205d490f3f92cc0a1c9c601543b",
+    "symbols": [],
+    "uiLabels": [
+      "رياضيات"
+    ]
+  },
+  {
+    "path": "test/unit/task_creation_test.dart",
+    "lines": 149,
+    "sha256": "8aee87911487f9afd1ba33e555539952247b48dddaa88e11c9605622cd7bf4db",
+    "symbols": [],
+    "uiLabels": [
+      "مراجعة هندسة البرمجيات",
+      "تمرين الحديد والنادي",
+      "تمرين عضلة الصدر والترايسبس",
+      "قراءة بحث الذكاء الاصطناعي",
+      "حضور ورشة عمل"
+    ]
+  },
+  {
+    "path": "test/unit/unified_task_sync_test.dart",
+    "lines": 288,
+    "sha256": "6384f3380e1fcd98ac881d726c84f6121ce1af0a0bd8387e9d965dcd57ac0902",
+    "symbols": [],
+    "uiLabels": [
+      "برمجة متقدمة",
+      "محاضرة البرمجة",
+      "واجب الخوارزميات 1",
+      "مشروع التخرج المدمج"
+    ]
+  },
+  {
+    "path": "test/unit/university_system_test.dart",
+    "lines": 372,
+    "sha256": "80533832fb61033880b883d5f5f8ec6dfeb81a88c3b5aea691fde8665407e9ab",
+    "symbols": [],
+    "uiLabels": [
+      "الرياضيات المتقدمة",
+      "هياكل البيانات والخوارزميات",
+      "محاضرة الأمس: الجبر الخطي",
+      "محاضرة اليوم: الأشجار الثنائية",
+      "محاضرة الغد: المصفوفات والمحددات",
+      "واجب تطبيق هياكل الأشجار",
+      "واجب التفاضل والتكامل المتأخر",
+      "مشروع تسليم المعمل القادم",
+      "واجب منجز بالكامل",
+      "واجب رياضيات 1",
+      "واجب رياضيات 2",
+      "واجب حاسوب 1",
+      "مشروع النمذجة الرياضية",
+      "مشروع محرك بحث الخوارزميات",
+      "مقرر تجريبي مؤقت",
+      "واجب مهم يجب ألا يضيع",
+      "مشروع مهم يجب ألا يضيع"
+    ]
+  },
+  {
+    "path": "test/unit/university_test.dart",
+    "lines": 129,
+    "sha256": "9b9af357a87939b2df9ca9dac4e388eeed5c143095c98f4f067f3dcd8bc59065",
+    "symbols": [],
+    "uiLabels": [
+      "نظم التشغيل والبرمجة المتزامنة",
+      "تنفيذ خوارزمية جدولة المعالج",
+      "المرحلة 1: التخطيط",
+      "المرحلة 2: التطوير",
+      "المرحلة 3: الاختبار",
+      "مشروع المترجمات"
+    ]
+  },
+  {
+    "path": "test/unit/university_weekly_schedule_test.dart",
+    "lines": 431,
+    "sha256": "ba4aef72033e3fe236576e6a8a64b6b3b3a31858755f6d4aa64b7c9fb0ac4bf0",
+    "symbols": [],
+    "uiLabels": [
+      "أنظمة التشغيل",
+      "محاضرة أنظمة التشغيل النظرية",
+      "شبكات الحاسب",
+      "محاضرة شبكات السبت",
+      "تطبيق عملي شبكات الأحد",
+      "الذكاء الاصطناعي والتعلم الآلي",
+      "محاضرة الذكاء الاصطناعي",
+      "محاضرة الذكاء الاصطناعي (تمت)",
+      "محاضرة أولى",
+      "قواعد البيانات",
+      "تحليل الخوارزميات",
+      "محاضرة الخوارزميات"
+    ]
+  },
+  {
+    "path": "test/unit/verse_media_test.dart",
+    "lines": 41,
+    "sha256": "632d5ad3a22eedd0875797da3ab1ec56f4a58d330e90ce38cf8b4b02de8616f0",
+    "symbols": [],
+    "uiLabels": [
+      "البقرة"
+    ]
+  },
+  {
+    "path": "test/widget_test.dart",
+    "lines": 164,
+    "sha256": "3344365803f8ed4a228268eb608194360d5a4e9b4dabef1ea3c39e3cf1c957ec",
+    "symbols": [],
+    "uiLabels": [
+      "مقرر الاختبار",
+      "المحاضرة التجريبية"
+    ]
+  },
+  {
+    "path": "scripts/build_apk.ps1",
+    "lines": 40,
+    "sha256": "1a040a37df6308dd950dfab913f2073a33af1a607175891d55c3cdf48f29a5a2",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "scripts/generate_icons.ps1",
+    "lines": 77,
+    "sha256": "266b1887aad593e14f6841018a70f84cbea8af6d91f04046f34c9aaee6578127",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "scripts/setup_android_sdk.ps1",
+    "lines": 52,
+    "sha256": "ffa07c5cadd716cfc49a543b191f7af5f1daa7b3f9913d4d9aaac0d03a0828b0",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/build.gradle.kts",
+    "lines": 49,
+    "sha256": "7cbaad251e2d34a8c3e2fbf41d2fa8befe95bbfb1585ba47cb73804398d118a0",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/debug/AndroidManifest.xml",
+    "lines": 7,
+    "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/AndroidManifest.xml",
+    "lines": 57,
+    "sha256": "de1954b22b68ed3cde3f639be7a504471b4b95de041341fe347443e5dab1816e",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/kotlin/com/alfarouk/goals/MainActivity.kt",
+    "lines": 99,
+    "sha256": "caa59686f5f95f763140939725c826e9b8fdedca181df841af3c9f34dc3ebde5",
+    "symbols": [
+      "MainActivity"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/drawable/ic_notification.xml",
+    "lines": 6,
+    "sha256": "35121f7ba5d98d33ad88fcca7f00b8cb99925a05ac77448d4b0dedbab58a2254",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/drawable/launch_background.xml",
+    "lines": 12,
+    "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+    "lines": 12,
+    "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "lines": 5,
+    "sha256": "5056b7226b3f58e65a61739e8ab6f5c52099fccee3ae9aad0e8856f31709e3fa",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/raw/keep_notification_resources.xml",
+    "lines": 3,
+    "sha256": "4f57f0b6d61d1dbfe928b504d9312bee2b33727bea01711d82c5434e462bd08e",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/values/colors.xml",
+    "lines": 4,
+    "sha256": "a512a584877ee7ba69afafbd7222d18755c5dedebd75e04ef7bc45500d90ced9",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/values/styles.xml",
+    "lines": 18,
+    "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/main/res/values-night/styles.xml",
+    "lines": 18,
+    "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/app/src/profile/AndroidManifest.xml",
+    "lines": 7,
+    "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/build.gradle.kts",
+    "lines": 24,
+    "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "android/settings.gradle.kts",
+    "lines": 26,
+    "sha256": "d6b16579d5f6a6066cc22323c4e34adb82020f7b75378bffed7f0358bc949ce3",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Flutter/AppFrameworkInfo.plist",
+    "lines": 24,
+    "sha256": "e51cfa76fca1ae586244b43bf97423577315d2906394c1e7768ef43b8d23e161",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift",
+    "lines": 25,
+    "sha256": "321befebd4d1220f0bd926aa54fa8f16216f6fb4e8c723017d6cda2f67f8373c",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Sources/FlutterGeneratedPluginSwiftPackage/FlutterGeneratedPluginSwiftPackage.swift",
+    "lines": 3,
+    "sha256": "8518fb048c29925943b03de7f45c9d5232c0b46d2cc97d36f83ff501e1ffb9ba",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Runner/AppDelegate.swift",
+    "lines": 16,
+    "sha256": "54a5e98d6c3e8a79413ad50607b83aac8ded8828bc913eda1fe86bb33a66cd5d",
+    "symbols": [
+      "AppDelegate"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Runner/Info.plist",
+    "lines": 70,
+    "sha256": "f8b2a369ac675fec64a116cb1fa8d87c224c7605607c96e12d89361570687eef",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Runner/SceneDelegate.swift",
+    "lines": 6,
+    "sha256": "edce811c671ca0a6ccb14753e14e16deb0d89a0adf4f1b685e362d87d8f4c366",
+    "symbols": [
+      "SceneDelegate"
+    ],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "lines": 8,
+    "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "lines": 8,
+    "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30",
+    "symbols": [],
+    "uiLabels": []
+  },
+  {
+    "path": "ios/RunnerTests/RunnerTests.swift",
+    "lines": 12,
+    "sha256": "c0e04141287eb7f9c9f3d31cf5be8cb626a9ea71351206c9121578e8b8f480c3",
+    "symbols": [
+      "RunnerTests"
+    ],
+    "uiLabels": []
+  }
+]
