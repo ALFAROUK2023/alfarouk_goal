@@ -5,6 +5,7 @@ struct SettingsView:View {
     @EnvironmentObject var store:GoalStore
     @AppStorage("appearance") private var appearance="dark"
     @AppStorage("appLock") private var lock=false
+    @State private var resetConfirm=false
     @State private var preview=""
     @State private var importing=false
     @State private var pending:Data?
@@ -34,8 +35,12 @@ struct SettingsView:View {
                 NavigationLink("مركز التنبيهات"){ReminderCenterView()}
                 NavigationLink("الأوزان والنقاط والفصل الدراسي"){AdvancedSettingsView()}
             }
-            Section("التطبيق") {Text("أهداف الفاروق · iOS");Text("نسخة SwiftUI مستقلة · 0.1.0").foregroundStyle(.secondary)}
+            Section("إدارة البيانات"){Button("إعادة ضبط بيانات التطبيق",role:.destructive){resetConfirm=true}}
+            Section("التطبيق") {Text("أهداف الفاروق · iOS");Text("نسخة SwiftUI مستقلة · 0.2.0").foregroundStyle(.secondary)}
         }.navigationTitle("الإعدادات")
+        .confirmationDialog("حذف بيانات نسخة iOS؟ ستُحفظ نقطة استعادة قبل الحذف.",isPresented:$resetConfirm,titleVisibility:.visible){
+            Button("إعادة الضبط",role:.destructive){store.perform{try store.importBackup(JSONEncoder().encode(GoalStore.empty()))}}
+        }
         .fileImporter(isPresented:$importing,allowedContentTypes:[.json,.data]) {result in
             do {
                 let url=try result.get();let access=url.startAccessingSecurityScopedResource();defer{if access{url.stopAccessingSecurityScopedResource()}}

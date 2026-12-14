@@ -34,6 +34,7 @@ import UserNotifications
             var ids = Set<String>()
             for row in rows {
                 guard case .object(let f) = row else { throw PortError.invalid("سجل غير صالح") }
+                try BackupValidation.validate(f,table:t)
                 let key = BackupTransfer.primaryKey(t)
                 let id = f[key]?.string ?? f["dateStr"]?.string ?? ""
                 guard !id.isEmpty, ids.insert(id).inserted else { throw PortError.invalid("معرّفات مفقودة أو مكررة: \(t)") }
@@ -58,6 +59,10 @@ import UserNotifications
         NotificationCoordinator.shared.refresh(document:next)
     }
     func upsert(_ record: Record, table: String) throws {
+        if table=="tasks",!record.isLinked,["daily","weekly","weekdays"].contains(record.text("recurrenceType")),(record.text("recurrenceSeriesId").isEmpty || record.text("recurrenceSeriesId")==record.id) {
+            let through=DomainEngine.instant(record.text("iosRepeatThrough")) ?? DomainEngine.calendar.date(byAdding:.day,value:30,to:Date()) ?? Date()
+            try commit(RecurrenceEngine.save(record,in:document,through:through));return
+        }
         var values = rows(table); if let i = values.firstIndex(where: {$0.id == record.id}) { values[i] = record } else { values.append(record) }
         var next = document; next[table] = .array(values.map { .object(StorageSchema.write($0,table:table)) }); try commit(next)
     }
@@ -73,7 +78,7 @@ import UserNotifications
     }
     func remove(_ record: Record, table: String) throws {
         var next = document
-        next[table] = .array(rows(table).filter { $0.id != record.id }.map { .object($0.fields) })
+        next[table] = .array(rows(table).filter { $0.id != record.id }.map { .object(StorageSchema.write($0,table:table)) })
         if table != "tasks" {
             let kinds:[String:String] = ["assignments":"university_assignment","projects":"university_project","lectures":"university_lecture","lecture_schedules":"university_lecture"]
             let linked=rows("tasks").filter { task in

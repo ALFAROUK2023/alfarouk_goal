@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
   pull_request:
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: macos-15

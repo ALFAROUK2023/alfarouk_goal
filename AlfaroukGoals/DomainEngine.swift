@@ -120,17 +120,17 @@ enum DomainEngine {
             r.id != proposed.id && !["cancelled","skipped"].contains(r.text("status")) && !r.text("startTime").isEmpty && proposed.start<r.end && r.start<proposed.end
         }
     }
-    static func normalize(_ input:[String:JSONValue],on day:Date=Date())->[String:JSONValue] {
+    static func normalize(_ input:[String:JSONValue],on day:Date=Date(),projectionDate:Date?=nil)->[String:JSONValue] {
         var document=input
         var tasks=records(document,"tasks")
         // Repeated rows are independent occurrences. Stable series/date keys make replay idempotent.
         let horizon=calendar.date(byAdding:.day,value:30,to:day) ?? day
         let templates=tasks.filter{!$0.text("recurrenceType").isEmpty && $0.text("recurrenceType") != "none" && ($0.text("recurrenceSeriesId").isEmpty || $0.text("recurrenceSeriesId")==$0.id)}
         for template in templates {
-            for date in dates(template,through:horizon) where date != template.dateKey {
+            for date in dates(template,through:instant(template.text("iosRepeatThrough")) ?? horizon) where date != template.dateKey {
                 let series=template.text("recurrenceSeriesId").isEmpty ? template.id:template.text("recurrenceSeriesId")
                 if tasks.contains(where:{$0.text("recurrenceSeriesId")==series && $0.dateKey==date}){continue}
-                var row=template;row.fields["id"] = .string("repeat_\(series)_\(date)")
+                var row=template;row.fields["id"] = .string("\(series):\(date)")
                 row.fields["scheduledDate"] = .string(date);row.fields["recurrenceSeriesId"] = .string(series)
                 row.fields["status"] = .string("scheduled");row.fields["completedAt"] = .null;row.fields["isCompleted"] = .number(0)
                 let subtasks=row.fields["subtasks"]?.decoded.elements ?? []
@@ -142,7 +142,7 @@ enum DomainEngine {
         }
         set(tasks,table:"tasks",in:&document)
         // Preserve historical projection dates; materialize today's virtual lecture occurrences.
-        let dates=Set(tasks.filter{$0.text("sourceType")=="university_lecture"}.map(\.dateKey)+[Dates.day(day)])
+        let dates=Set(tasks.filter{$0.text("sourceType")=="university_lecture"}.map(\.dateKey)+[Dates.day(projectionDate ?? day)])
         let lectures=dates.sorted().flatMap{occurrences(on:Dates.parse($0),document:document)}
         for table in ["quran_records","assignments","projects","lectures"] {
             let sources=table=="lectures" ? lectures:records(document,table)
@@ -178,6 +178,11 @@ enum DomainEngine {
                 put(Record(fields:fields),table:"tasks",in:&document)
             }
         }
+        let actualLectureIDs=Set(lectures.map{"lecture_\($0.text("scheduleId").isEmpty ? $0.id:$0.text("scheduleId"))_\($0.dateKey)"})
+        let cleaned=records(document,"tasks").filter { task in
+            task.text("sourceType") != "university_lecture" || task.complete || actualLectureIDs.contains(task.id)
+        }
+        set(cleaned,table:"tasks",in:&document)
         let allTasks=records(document,"tasks").filter{!$0.text("sourceType").hasPrefix("club")}
         for key in Set(allTasks.map(\.dateKey)) where !key.isEmpty && key<=Dates.day(day) {
             let score=ProgressScore(allTasks.filter{$0.dateKey==key})
@@ -189,7 +194,7 @@ enum DomainEngine {
             snapshot["totalPointsEarned"] = .number(Double(score.completed*20))
             set(rows+[Record(fields:snapshot)],table:"daily_snapshots",in:&document)
         }
-        return document
+        return AchievementCatalog.apply(document,now:day)
     }
     static func complete(_ input:[String:JSONValue],record:Record,table:String,done:Bool,now:Date=Date())throws->[String:JSONValue] {
         var document=input;var r=record;var actualTable=table
@@ -205,7 +210,7 @@ enum DomainEngine {
         }
         if actualTable=="lectures" {
             guard done,r.attendance(at:now)=="open" else{throw PortError.invalid("تسجيل الحضور متاح أثناء وقت المحاضرة فقط")}
-            if r.id.hasPrefix("occ_"){r.fields["id"] = .string("attendance_\(r.text("scheduleId"))_\(r.dateKey)")}
+            if r.id.hasPrefix("occ_"){set(records(document,"lectures").filter{$0.id != r.id},table:"lectures",in:&document);r.fields["id"] = .string("attendance_\(r.text("scheduleId"))_\(r.dateKey)")}
         }
         r.fields["status"] = .string(done ? "completed":(["assignments","projects"].contains(actualTable) ? "notStarted":"scheduled"))
         r.fields["isCompleted"] = .number(done ? 1:0);r.fields["completedAt"] = done ? .string(iso(now)):.null

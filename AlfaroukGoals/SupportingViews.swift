@@ -14,7 +14,15 @@ struct LinkedRecordWorkspace:View {
         return store.rows(sourceTable).first{$0.id==record.text("sourceId")}
     }
     var body:some View {
-        if let source {EntityWorkspace(initial:source,table:sourceTable)}
+        if ["activity_logs","achievements","reward_ledger"].contains(table) {
+            Form {
+                Text(record.title).font(.title2.bold())
+                Text(record.text("descriptionAr"));Text(record.text("details"))
+                if table=="achievements"{Label(record.flag("isUnlocked") ? "مفتوح":"مقفل",systemImage:record.flag("isUnlocked") ? "checkmark.seal":"lock")}
+                Text(record.text("timestamp"))
+            }.navigationTitle(record.title)
+        }
+        else if let source {EntityWorkspace(initial:source,table:sourceTable)}
         else{ContentUnavailableView("تعذر العثور على المصدر",systemImage:"link")}
     }
 }
@@ -68,7 +76,7 @@ struct ModuleReportsView:View {
                     let tables=module=="university" ? ["lectures","assignments","projects"]:(module=="quran" ? ["quran_records"]:[])
                     var records=tables.flatMap{store.rows($0)}.filter{$0.dateKey>=Dates.day(from) && $0.dateKey<=Dates.day(through)}
                     if module=="learning"{records=store.learning.at([.field("items")]).elements.compactMap{if case .object(let f)=$0{return Record(fields:f)};return nil}}
-                    report=try ReportService.weekly(tasks:records)
+                    report=try ReportService.weekly(tasks:records,title:module=="university" ? "أهداف الفاروق — التقرير الجامعي":(module=="quran" ? "أهداف الفاروق — تقرير القرآن":"أهداف الفاروق — تقرير التعلم"))
                 }
             }
             if let report{ShareLink("مشاركة PDF",item:report)}
@@ -85,9 +93,9 @@ struct QuranSessionFields:View {
     var body:some View {
         Section("السورة والتقييم") {
             Picker("السورة",selection:integer("surahNumber")){Text("حسب الصفحات").tag(0);ForEach(1...114,id:\.self){Text(surahName($0)).tag($0)}}
-            Picker("إلى سورة",selection:integer("endSurahNumber")){Text("نفس السورة").tag(0);ForEach(max(1,current.number("surahNumber"))...114,id:\.self){Text(surahName($0)).tag($0)}}
+            Picker("إلى سورة",selection:integer("endSurahNumber")){Text("نفس السورة").tag(0);ForEach(max(1,min(114,current.number("surahNumber")))...114,id:\.self){Text(surahName($0)).tag($0)}}
             Stepper("من آية \(current.number("fromAyah"))",value:integer("fromAyah"),in:1...286)
-            Stepper("إلى آية \(current.number("toAyah"))",value:integer("toAyah"),in:max(1,current.number("fromAyah"))...286)
+            Stepper("إلى آية \(current.number("toAyah"))",value:integer("toAyah"),in:max(1,min(286,current.number("fromAyah")))...286)
             Picker("نتيجة التسميع",selection:string("result")){Text("لم يُقيّم").tag("");Text("متقن").tag("متقن");Text("يحتاج مراجعة").tag("يحتاج مراجعة");Text("ضعيف").tag("ضعيف")}
             Toggle("المراجعة تؤكد الحفظ السابق",isOn:Binding(get:{current.flag("confirmsMemorization")},set:{v in save{$0.fields["confirmsMemorization"] = .number(v ? 1:0)}}))
             DatePicker("تذكير بالمراجعة",selection:Binding(get:{DomainEngine.instant(current.text("reviewReminderAt")) ?? Date().addingTimeInterval(86400)},set:{v in save{$0.fields["reviewReminderAt"] = .string(DomainEngine.iso(v))}}))

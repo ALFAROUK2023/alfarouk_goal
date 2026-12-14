@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 
 @MainActor enum ReportService {
-    static func weekly(tasks:[Record]) throws -> URL {
+    static func weekly(tasks:[Record],title:String="أهداف الفاروق — التقرير الأسبوعي") throws -> URL {
         let size=CGSize(width:595,height:842);let margin:CGFloat=36
         let renderer=UIGraphicsPDFRenderer(bounds:CGRect(origin:.zero,size:size))
         let data=renderer.pdfData { context in
@@ -15,11 +15,14 @@ import UIKit
                 if y==0 || y+height>size.height-margin {context.beginPage();y=margin}
                 (text as NSString).draw(in:CGRect(x:margin,y:y,width:width,height:height),withAttributes:attributes);y+=height
             }
-            draw("أهداف الفاروق — التقرير الأسبوعي",large:true)
+            draw(title,large:true)
             draw(Dates.day())
             let score=ProgressScore(tasks);draw("مكتملة: \(score.completed) / \(score.planned) · الإنجاز الموزون: \(score.percentage)٪")
             if tasks.isEmpty {draw("لا توجد مهام في هذه الفترة")}
-            for r in tasks {draw("\(r.complete ? "✓" : "○") \(r.title) — \(r.text("scheduledDate"))\n\(r.text("notes"))")}
+            for r in tasks {draw("\(r.complete ? "✓" : "○") \(r.title) — \(r.dateKey)\n\(r.text("notes"))")
+                if r.number("fromPage")>0{draw("الصفحات \(r.number("fromPage"))–\(r.number("toPage")) · \(r.text("result"))")}
+                for milestone in r.milestones{draw("— \(milestone.title) · \(milestone.flag("isCompleted") ? "مكتملة":"قيد العمل")")}
+            }
         }
         let directory=URL.temporaryDirectory.appending(path:UUID().uuidString)
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)

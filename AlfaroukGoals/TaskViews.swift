@@ -48,6 +48,7 @@ struct RecordListView: View {
     @State private var search = ""
     @State private var filter = 0
     @State private var adding = false
+    var readOnly:Bool {["activity_logs","achievements","reward_ledger"].contains(table)}
     var records: [Record] {
         store.rows(table).filter {
             (date == nil || $0.text("scheduledDate") == date) &&
@@ -60,12 +61,13 @@ struct RecordListView: View {
             Picker("الحالة",selection:$filter) { Text("الكل").tag(0);Text("جارية").tag(1);Text("مكتملة").tag(2) }.pickerStyle(.segmented)
             if records.isEmpty { ContentUnavailableView("لا توجد سجلات",systemImage:"tray",description:Text("اضغط + للإضافة")) }
             ForEach(records) { record in TaskRow(record:record,table:table).listRowSeparator(.hidden) }
+            .deleteDisabled(readOnly)
             .onDelete { indices in
                 let removing = indices.map { records[$0] }
                 store.perform { for record in removing { try store.remove(record,table:table) } }
             }
         }.listStyle(.plain).searchable(text:$search,prompt:"بحث")
-        .navigationTitle(title).toolbar { Button { adding=true } label: { Image(systemName:"plus") } }
+        .navigationTitle(title).toolbar { if !readOnly {Button { adding=true } label: { Image(systemName:"plus") }} }
         .sheet(isPresented:$adding) { NavigationStack { RecordEditor(table:table,initialDate:date) } }
     }
 }

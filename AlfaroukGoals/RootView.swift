@@ -8,6 +8,7 @@ struct RootView: View {
     @AppStorage("appLock") private var lock = false
     @AppStorage("pinEnabled") private var pinEnabled=false
     @State private var enteredPIN=""
+    @State private var route:NotificationRoute?
     @State private var tab=0
     @StateObject private var notifications=NotificationCoordinator.shared
     @State private var unlocked = false
@@ -34,7 +35,7 @@ struct RootView: View {
                                 do{unlocked=try PINVault.verify(enteredPIN);authError=unlocked ? "":"رمز غير صحيح";enteredPIN=""}catch{authError=error.localizedDescription}
                             }.buttonStyle(.bordered)
                         }
-                        Button("فتح بمصادقة الجهاز",action:authenticate).buttonStyle(.borderedProminent).disabled(authenticating)
+                        if lock || !PINVault.configured {Button("فتح بمصادقة الجهاز",action:authenticate).buttonStyle(.borderedProminent).disabled(authenticating)}
                         Text(authError).font(.caption)
                     } else { Text("تعذر فتح البيانات المحلية. أعد تشغيل التطبيق للمحاولة مجددًا.") }
                 }.padding()
@@ -46,14 +47,23 @@ struct RootView: View {
             if value == .background { unlocked = false }
             if value == .active {NotificationCoordinator.shared.refresh(document:store.document)}
         }
+        .sheet(item:$route){route in
+            NavigationStack{if let record=store.rows("tasks").first(where:{$0.id==route.id}){LinkedRecordWorkspace(record:record,table:"tasks")}}
+        }
+        .onChange(of:unlocked){_,value in if value{openPending()}}
         .onReceive(notifications.$destination) { value in
             guard let value else{return}
             if ["university","assignment","project","lecture","exam"].contains(value.components(separatedBy:":").first ?? "") {tab=2}
             else if value.hasPrefix("quran") || value=="mushaf" {tab=3}
             else if value=="education" || value=="specialization" {tab=1}
             else{tab=0}
+            openPending()
         }
         .alert("تنبيه",isPresented:Binding(get:{store.error != nil},set:{if !$0 {store.error=nil}})) { Button("حسنًا") {store.error=nil} } message: { Text(store.error ?? "") }
+    }
+    private func openPending(){
+        guard (!(lock || pinEnabled || PINVault.configured) || unlocked),let destination=notifications.destination,destination.hasPrefix("task:") else{return}
+        route=NotificationRoute(id:String(destination.dropFirst(5)));notifications.destination=nil
     }
     private func authenticate() {
         authenticating = true
@@ -74,3 +84,5 @@ struct Metric: View {
     }
 }
 
+
+struct NotificationRoute:Identifiable {let id:String}

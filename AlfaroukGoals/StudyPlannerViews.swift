@@ -131,7 +131,7 @@ struct SemesterArchiveView:View {
             TextField("اسم الفصل",text:$name);DatePicker("من",selection:$from,in:...Date(),displayedComponents:.date);DatePicker("إلى",selection:$through,in:from...Date(),displayedComponents:.date)
             Button("حفظ الفصل"){confirm=true}.disabled(name.trimmingCharacters(in:.whitespaces).isEmpty || from>through || through>Date())
         }
-        ForEach(Array(archive.enumerated()),id:\.offset){_,item in NavigationLink(item.at([.field("title")]).string){ScrollView{Text(pretty(item)).font(.body.monospaced()).textSelection(.enabled).padding()}}}
+        ForEach(Array(archive.enumerated()),id:\.offset){_,item in NavigationLink(item.at([.field("title")]).string){ArchivedSemesterDetail(value:item)}}
     }.navigationTitle("أرشيف الفصول").confirmationDialog("حفظ ملخص دون حذف البيانات الحالية؟",isPresented:$confirm,titleVisibility:.visible){Button("حفظ",action:save)}}
     func save(){
         let lower=Dates.day(from),upper=Dates.day(through)
@@ -142,7 +142,7 @@ struct SemesterArchiveView:View {
         }
         let courses=store.rows("courses").map{course->JSONValue in
             let completed:(String)->Int={table in store.rows(table).filter{$0.text("courseId")==course.id && $0.dateKey>=lower && $0.dateKey<=upper && $0.complete}.count}
-            return .object(["title":.string(course.title),"assignments":.number(Double(completed("assignments"))),"projects":.number(Double(completed("projects"))),"lectures":.array(lectures.filter{$0.text("courseId")==course.id}.map{r in .object(["title":.string(r.title),"date":.string(r.dateKey),"status":.string(r.attendance(at:Date())),"excuse":.string(r.text("absenceExcuse"))])}),"grade":.string(pretty(store.preferenceJSON("studyPlanner").at([.field("grades"),.field(course.id)])))])
+            return .object(["title":.string(course.title),"assignments":.number(Double(completed("assignments"))),"projects":.number(Double(completed("projects"))),"lectures":.array(lectures.filter{$0.text("courseId")==course.id}.map{r in .object(["title":.string(r.title),"date":.string(r.dateKey),"status":.string(r.attendance(at:Date())),"excuse":.string(r.text("absenceExcuse"))])}),"grade":.string("الدرجة المستهدفة والوزن محفوظان في سجل الفصل")])
         }
         let id=lower+":"+upper
         let summary:JSONValue = .object(["id":.string(id),"title":.string(name),"start":.string(lower),"end":.string(upper),"courses":.array(courses)])

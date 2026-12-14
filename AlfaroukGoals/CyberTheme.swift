@@ -81,7 +81,7 @@ struct CyberDashboardView:View {
         }.navigationTitle("أهداف الفاروق").navigationBarTitleDisplayMode(.inline)
         .toolbar{NavigationLink{SettingsView()}label:{Image(systemName:"gearshape")}}
         .sheet(isPresented:$adding){NavigationStack{RecordEditor(table:"tasks",initialDate:Dates.day(day))}}
-        .onChange(of:day){_,value in store.perform{try store.commit(DomainEngine.normalize(store.document,on:value))}}
+        .onChange(of:day){_,value in store.perform{try store.commit(DomainEngine.normalize(store.document,on:Date(),projectionDate:value))}}
     }
 }
 struct DayPlannerView:View {

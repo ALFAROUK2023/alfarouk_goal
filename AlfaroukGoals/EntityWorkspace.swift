@@ -83,6 +83,7 @@ struct EntityWorkspace:View {
                 Picker("التكرار",selection:string("recurrenceType")) {
                     Text("بدون").tag("none");Text("يوميًا").tag("daily");Text("الأحد–الخميس").tag("weekdays");Text("أسبوعيًا").tag("weekly")
                 }
+                DatePicker("تكرار حتى",selection:date("iosRepeatThrough"),in:Dates.parse(current.dateKey)...,displayedComponents:.date)
                 if current.text("recurrenceType")=="weekly" {
                     ForEach([6,7,1,2,3,4,5],id:\.self){day in
                         Toggle(weekdayName(day),isOn:Binding(get:{(current.fields["recurrenceDays"]?.decoded.elements ?? []).contains(.number(Double(day)))},set:{included in
