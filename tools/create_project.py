@@ -17,7 +17,7 @@ info = {
     'CFBundleDevelopmentRegion':'ar', 'CFBundleDisplayName':'أهداف الفاروق', 'CFBundleExecutable':'$(EXECUTABLE_NAME)',
     'CFBundleIdentifier':'com.alfarouk.goals.ios', 'CFBundleInfoDictionaryVersion':'6.0', 'CFBundleName':'$(PRODUCT_NAME)',
     'CFBundlePackageType':'APPL', 'CFBundleShortVersionString':'$(MARKETING_VERSION)', 'CFBundleVersion':'$(CURRENT_PROJECT_VERSION)',
-    'UIAppFonts':['Resources/uthmanic.ttf','Resources/IBMPlexSansArabic-Regular.ttf','Resources/IBMPlexSansArabic-Medium.ttf','Resources/IBMPlexSansArabic-Bold.ttf'], 'LSRequiresIPhoneOS':True, 'NSFaceIDUsageDescription':'فتح سجل أهداف الفاروق وحماية بياناتك الشخصية.',
+    'UIAppFonts':['ContentAssets/uthmanic.ttf','ContentAssets/IBMPlexSansArabic-Regular.ttf','ContentAssets/IBMPlexSansArabic-Medium.ttf','ContentAssets/IBMPlexSansArabic-Bold.ttf'], 'LSRequiresIPhoneOS':True, 'NSFaceIDUsageDescription':'فتح سجل أهداف الفاروق وحماية بياناتك الشخصية.',
     'UILaunchScreen':{}, 'UISupportedInterfaceOrientations':['UIInterfaceOrientationPortrait','UIInterfaceOrientationLandscapeLeft','UIInterfaceOrientationLandscapeRight'],
     'UIApplicationSupportsIndirectInputEvents':True,
     'LSSupportsOpeningDocumentsInPlace':True,
@@ -31,7 +31,7 @@ for path in sorted((ROOT/'AlfaroukGoals').glob('*.swift')):
 assets = add('assets',{'isa':'PBXFileReference','lastKnownFileType':'folder.assetcatalog','path':'Assets.xcassets','sourceTree':'<group>'})
 asset_build = add('asset-build',{'isa':'PBXBuildFile','fileRef':assets})
 info_ref = add('info',{'isa':'PBXFileReference','lastKnownFileType':'text.plist.xml','path':'Info.plist','sourceTree':'<group>'})
-resource_ref = add('resource-folder',{'isa':'PBXFileReference','lastKnownFileType':'folder','path':'Resources','sourceTree':'<group>'})
+resource_ref = add('resource-folder',{'isa':'PBXFileReference','lastKnownFileType':'folder','path':'ContentAssets','sourceTree':'<group>'})
 resource_build = add('resource-build',{'isa':'PBXBuildFile','fileRef':resource_ref})
 app_group = add('app-group',{'isa':'PBXGroup','children':source_refs+[assets,info_ref,resource_ref],'path':'AlfaroukGoals','sourceTree':'<group>'})
 product = add('product',{'isa':'PBXFileReference','explicitFileType':'wrapper.application','path':'AlfaroukGoals.app','sourceTree':'BUILT_PRODUCTS_DIR'})

@@ -22,10 +22,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Resources/uthmanic.ttf</string>
-		<string>Resources/IBMPlexSansArabic-Regular.ttf</string>
-		<string>Resources/IBMPlexSansArabic-Medium.ttf</string>
-		<string>Resources/IBMPlexSansArabic-Bold.ttf</string>
+		<string>ContentAssets/uthmanic.ttf</string>
+		<string>ContentAssets/IBMPlexSansArabic-Regular.ttf</string>
+		<string>ContentAssets/IBMPlexSansArabic-Medium.ttf</string>
+		<string>ContentAssets/IBMPlexSansArabic-Bold.ttf</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

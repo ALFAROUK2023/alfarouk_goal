@@ -37,7 +37,7 @@ struct MushafView: View {
         }.navigationTitle("المصحف").searchable(text:$search,prompt:"بحث في نص الآيات")
         .task {
             do {
-                guard let url=Bundle.main.url(forResource:"verses",withExtension:"json",subdirectory:"Resources") else {throw PortError.invalid("ملف المصحف غير موجود")}
+                guard let url=Bundle.main.url(forResource:"verses",withExtension:"json",subdirectory:"ContentAssets") else {throw PortError.invalid("ملف المصحف غير موجود")}
                 let rows=try JSONDecoder().decode([[JSONValue]].self,from:Data(contentsOf:url))
                 verses=try rows.map { row in
                     guard row.count == 4 else {throw PortError.invalid("صيغة آية غير صالحة")}

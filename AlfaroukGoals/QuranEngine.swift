@@ -67,7 +67,7 @@ struct QuranSummary {
 }
 enum QuranResources {
     static func verses()throws->[QuranVerse] {
-        guard let url=Bundle.main.url(forResource:"verses",withExtension:"json",subdirectory:"Resources") else{throw PortError.invalid("المصحف غير موجود")}
+        guard let url=Bundle.main.url(forResource:"verses",withExtension:"json",subdirectory:"ContentAssets") else{throw PortError.invalid("المصحف غير موجود")}
         let rows=try JSONDecoder().decode([[JSONValue]].self,from:Data(contentsOf:url))
         return try rows.map{r in guard r.count==4 else{throw PortError.invalid("بيانات مصحف غير صالحة")};return QuranVerse(surah:r[0].integer,ayah:r[1].integer,page:r[2].integer,text:r[3].string)}
     }

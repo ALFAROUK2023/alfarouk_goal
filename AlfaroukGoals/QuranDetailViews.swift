@@ -95,11 +95,11 @@ struct MadinahMushafView:View {
     }
     func load(){do{
         verses=try QuranResources.verses()
-        guard let url=Bundle.main.url(forResource:"layout",withExtension:"json",subdirectory:"Resources") else{throw PortError.invalid("ملف توزيع الصفحات غير موجود")}
+        guard let url=Bundle.main.url(forResource:"layout",withExtension:"json",subdirectory:"ContentAssets") else{throw PortError.invalid("ملف توزيع الصفحات غير موجود")}
         layout=try JSONDecoder().decode([[JSONValue]].self,from:Data(contentsOf:url));loadFont()
     }catch{self.error=error.localizedDescription}}
     func loadFont(){
-        guard let url=Bundle.main.url(forResource:"p\(page)",withExtension:"ttf",subdirectory:"Resources/Madinah"),let provider=CGDataProvider(url:url as CFURL),let cg=CGFont(provider),let name=cg.postScriptName else{error="تعذر تحميل خط الصفحة";font="";return}
+        guard let url=Bundle.main.url(forResource:"p\(page)",withExtension:"ttf",subdirectory:"ContentAssets/Madinah"),let provider=CGDataProvider(url:url as CFURL),let cg=CGFont(provider),let name=cg.postScriptName else{error="تعذر تحميل خط الصفحة";font="";return}
         CTFontManagerRegisterFontsForURL(url as CFURL,.process,nil);font=name as String;error=""
     }
 }
