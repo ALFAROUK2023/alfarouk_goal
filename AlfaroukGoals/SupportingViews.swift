@@ -22,7 +22,13 @@ struct LinkedRecordWorkspace:View {
                 Text(record.text("timestamp"))
             }.navigationTitle(record.title)
         }
-        else if let source {EntityWorkspace(initial:source,table:sourceTable)}
+        else if let source {
+            if sourceTable=="lectures"{LecturePreparationView(lecture:source)}
+            else if ["assignments","projects"].contains(sourceTable){AcademicWorkView(record:source,table:sourceTable)}
+            else if sourceTable=="quran_records"{QuranPracticeView(recordID:source.id)}
+            else if sourceTable=="courses"{AcademicCourseView(course:source)}
+            else{EntityWorkspace(initial:source,table:sourceTable)}
+        }
         else{ContentUnavailableView("تعذر العثور على المصدر",systemImage:"link")}
     }
 }

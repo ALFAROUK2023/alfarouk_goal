@@ -36,7 +36,7 @@ struct SettingsView:View {
                 NavigationLink("الأوزان والنقاط والفصل الدراسي"){AdvancedSettingsView()}
             }
             Section("إدارة البيانات"){Button("إعادة ضبط بيانات التطبيق",role:.destructive){resetConfirm=true}}
-            Section("التطبيق") {Text("أهداف الفاروق · iOS");Text("نسخة SwiftUI مستقلة · 0.2.0").foregroundStyle(.secondary)}
+            Section("التطبيق") {Text("أهداف الفاروق · iOS");Text("نسخة SwiftUI مستقلة · 0.5.1").foregroundStyle(.secondary)}
         }.navigationTitle("الإعدادات")
         .confirmationDialog("حذف بيانات نسخة iOS؟ ستُحفظ نقطة استعادة قبل الحذف.",isPresented:$resetConfirm,titleVisibility:.visible){
             Button("إعادة الضبط",role:.destructive){store.perform{try store.importBackup(JSONEncoder().encode(GoalStore.empty()))}}
@@ -85,3 +85,4 @@ struct SettingsView:View {
         }
     }
 }
+

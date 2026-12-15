@@ -93,7 +93,11 @@ enum DomainEngine {
         return result
     }
     static func occurrences(on day:Date,document:[String:JSONValue])->[Record] {
-        let key=Dates.day(day);let stored=records(document,"lectures").filter{$0.dateKey==key}
+        let key=Dates.day(day)
+        let academic=try? JSONDecoder().decode(AcademicState.self,from:Data(preference(document,key:"academicSystemV1").utf8))
+        let term=academic?.terms.first{$0.id==academic?.activeTermID && $0.closedAt==nil && key>=Dates.day($0.start) && key<=Dates.day($0.end)}
+        let allowed=term.map{Set($0.courseIDs)}
+        let stored=records(document,"lectures").filter{$0.dateKey==key && (allowed?.contains($0.text("courseId")) ?? true)}
         let bounded=["1","true"].contains(preference(document,key:"isSemesterBound"))
         let lower=preference(document,key:"semesterStartDate"),upper=preference(document,key:"semesterEndDate")
         if bounded && ((!lower.isEmpty && key<String(lower.prefix(10))) || (!upper.isEmpty && key>String(upper.prefix(10)))) {
@@ -101,6 +105,7 @@ enum DomainEngine {
         }
         var result=[Record]()
         for schedule in records(document,"lecture_schedules") where schedule.number("dayOfWeek")==weekday(day) && key>=String(schedule.text("createdAt").prefix(10)) {
+            if let allowed,!allowed.contains(schedule.text("courseId")){continue}
             if let match=stored.first(where:{$0.text("scheduleId")==schedule.id || ($0.text("scheduleId").isEmpty && $0.text("courseId")==schedule.text("courseId") && $0.text("startTime")==schedule.text("startTime"))}) {
                 if match.text("notes") != "__CANCELLED__"{result.append(match)}
             }else{
@@ -235,6 +240,13 @@ enum DomainEngine {
             put(Record(fields:["id":.string(UUID().uuidString),"entityId":.string(r.id),"entityType":.string(actualTable),"action":.string("completed"),"title":.string(r.title),"details":.string("إتمام نشاط"),"points":.number(Double(r.number("points"))),"timestamp":.string(iso(now))]),table:"activity_logs",in:&document)
         }
         set(ledger,table:"reward_ledger",in:&document)
+        if actualTable=="quran_records" {
+            var state=try HubPreferences.decode(QuranWorkspace.self,key:"quranWorkspaceV1",document:document,fallback:{QuranWorkspace()})
+            if let i=state.plans.firstIndex(where:{r.id.hasPrefix("plan_"+$0.id+"_")}) {
+                QuranPracticeEngine.reconcile(&state.plans[i],records:records(document,"quran_records"),verses:try QuranResources.verses())
+                try HubPreferences.write(state,key:"quranWorkspaceV1",document:&document)
+            }
+        }
         return normalize(document,on:now)
     }
 }

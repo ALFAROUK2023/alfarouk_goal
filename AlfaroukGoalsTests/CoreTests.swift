@@ -127,4 +127,248 @@ final class CoreTests:XCTestCase {
         let stored=StorageSchema.write(row,table:"quran_records")
         XCTAssertEqual(stored["from_page"],.number(13));XCTAssertNil(stored["fromPage"])
     }
+
+    func testAcademicUnrecordedFinalIsNotCountedAsZero() throws {
+        let entries=[AcademicAssessment(title:"Midterm",weight:20,maximum:20,earned:10),AcademicAssessment(title:"Final",weight:80,maximum:100,earned:nil)]
+        let summary=try AcademicGradeSummary.calculate(entries,target:90)
+        XCTAssertEqual(summary.earned,10);XCTAssertEqual(summary.gradedWeight,20)
+        XCTAssertEqual(summary.remainingWeight,80);XCTAssertEqual(summary.requiredOnRemaining,100)
+    }
+    func testAcademicGradesRejectInvalidWeightsAndScores() {
+        XCTAssertThrowsError(try AcademicGradeSummary.calculate([.init(title:"A",weight:70,maximum:100),.init(title:"B",weight:40,maximum:100)],target:85))
+        XCTAssertThrowsError(try AcademicGradeSummary.calculate([.init(title:"A",weight:20,maximum:10,earned:11)],target:85))
+        XCTAssertThrowsError(try AcademicGradeSummary.calculate([.init(title:"A",weight:20,maximum:0)],target:85))
+    }
+    func testAcademicStudyPlanRespectsDailyBudgetAndExamBoundary() throws {
+        let start=Dates.parse("2026-01-01"),exam=Dates.parse("2026-01-04")
+        let topics=[AcademicTopic(courseID:"c",title:"Strong",confidence:4,estimatedMinutes:40),AcademicTopic(courseID:"c",title:"Weak",confidence:0,estimatedMinutes:70)]
+        let blocks=try AcademicPlanner.distribute(topics:topics,from:start,exam:exam,dailyMinutes:60)
+        XCTAssertEqual(blocks.first?.title,"Weak")
+        XCTAssertEqual(blocks.reduce(0){$0+$1.minutes},110)
+        for group in Dictionary(grouping:blocks,by:{Dates.day($0.day)}).values{XCTAssertLessThanOrEqual(group.reduce(0){$0+$1.minutes},60)}
+        XCTAssertTrue(blocks.allSatisfy{$0.day<exam})
+    }
+    func testAcademicOverloadedPlanFailsBeforeAnyCommit() {
+        XCTAssertThrowsError(try AcademicPlanner.distribute(topics:[.init(courseID:"c",title:"Large",estimatedMinutes:600)],from:Dates.parse("2026-01-01"),exam:Dates.parse("2026-01-02"),dailyMinutes:30))
+    }
+    func testAcademicPreparationDoesNotMarkAttendanceAndKeySurvivesMaterialization() {
+        var prep=LecturePreparation();prep.previewed=true;prep.materialsReady=true
+        XCTAssertEqual(prep.preparationFraction,0.5)
+        let virtual=Record(fields:["id":.string("occ_s"),"scheduleId":.string("s"),"scheduledDate":.string("2026-01-01"),"isCompleted":.number(0)])
+        var stored=virtual;stored.fields["id"] = .string("attendance_s")
+        XCTAssertEqual(GoalStore.lectureKey(virtual),GoalStore.lectureKey(stored))
+        XCTAssertFalse(virtual.flag("isCompleted"))
+    }
+    @MainActor func testAcademicArchiveFreezesRealGradesAndPersistsPreparation() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let file=directory.appending(path:"state.json"),store=GoalStore(file:file)
+        var course=EntityDefaults.record(table:"courses");course.fields["id"] = .string("c");course.fields["title"] = .string("Course")
+        try store.upsert(course,table:"courses")
+        let term=AcademicTerm(title:"Term",start:Date().addingTimeInterval(-2592000),end:Date().addingTimeInterval(-86400),courseIDs:["c"])
+        var profile=AcademicCourse();profile.finalGradePoint=3;profile.assessments=[.init(title:"Final",weight:100,maximum:100,earned:75)]
+        store.updateAcademic{$0.terms=[term];$0.activeTermID=term.id;$0.courses[term.id+":c"]=profile;var prep=LecturePreparation();prep.previewed=true;$0.lectures["s:day"]=prep}
+        XCTAssertNil(store.error)
+        store.archiveAcademicTerm(term.id);XCTAssertNil(store.error)
+        let snapshot=try XCTUnwrap(store.academic.terms.first?.snapshot)
+        store.updateAcademic{$0.courses[term.id+":c"]?.finalGradePoint=4}
+        XCTAssertEqual(store.academic.terms.first?.snapshot,snapshot)
+        XCTAssertEqual(snapshot["grades"]?.at([.field("c"),.field("finalGradePoint")]),.number(3))
+        XCTAssertTrue(try GoalStore(file:file).readAcademic().lectures["s:day"]?.previewed == true)
+    }
+    @MainActor func testAcademicCorruptPreferencesAreNotSilentlyOverwritten() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        try store.writePreference("academicSystemV1",value:"broken")
+        store.updateAcademic{$0.activeTermID="new"}
+        XCTAssertNotNil(store.error)
+        XCTAssertEqual(DomainEngine.preference(store.document,key:"academicSystemV1"),"broken")
+    }
+
+    @MainActor func testHubSessionDraftSurvivesReloadWithoutFinishing() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let file=directory.appending(path:"state.json"),store=GoalStore(file:file)
+        let activity=HubActivity(id:"removed",title:"Focus",kind:.learning,reference:"removed",minutes:25,done:false,priority:40,reason:"")
+        store.startHubSession(activity)
+        store.saveHubSessionDraft(notes:"Evidence",nextStep:"Practice next")
+        store.pauseHubSession()
+        let restored=GoalStore(file:file)
+        XCTAssertEqual(restored.lifeHub.active?.notes,"Evidence")
+        XCTAssertEqual(restored.lifeHub.active?.nextStep,"Practice next")
+        XCTAssertNil(restored.lifeHub.active?.runningSince)
+        XCTAssertTrue(restored.lifeHub.sessions.isEmpty)
+    }
+    @MainActor func testHubCorruptWorkspaceIsPreservedOnWrite() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        try store.writePreference("learningWorkspaceV1",value:"broken")
+        store.updateLearningWorkspace{$0.goals.append(.init(title:"Goal",journeyIDs:["items:c"]))}
+        XCTAssertNotNil(store.error)
+        XCTAssertEqual(DomainEngine.preference(store.document,key:"learningWorkspaceV1"),"broken")
+    }
+    func testQuranPlanStopsAtItsExactEndAndRejectsInvalidRanges() {
+        var plan=QuranPlan(title:"Test",kind:"memorization",first:2,last:6,cursor:5,quantity:3,weekdays:[1])
+        XCTAssertEqual(QuranPracticeEngine.range(plan,count:10),5..<7)
+        plan.cursor=7;XCTAssertNil(QuranPracticeEngine.range(plan,count:10))
+        plan.cursor=2;plan.quantity=0;XCTAssertNil(QuranPracticeEngine.range(plan,count:10))
+    }
+    func testQuranWeakRecallReturnsSoonerThanStrongRecall() {
+        let now=Dates.parse("2026-12-15")
+        XCTAssertEqual(Dates.day(QuranPracticeEngine.nextReview(rating:1,now:now)),"2026-12-16")
+        XCTAssertEqual(Dates.day(QuranPracticeEngine.nextReview(rating:5,now:now)),"2027-01-14")
+    }
+    func testQuranRecitationDoesNotBecomeMemorizationOrRevision() {
+        let verse=QuranVerse(surah:1,ayah:1,page:1,text:"test")
+        let record=Record(fields:["id":.string("r"),"type":.string("recitation"),"isCompleted":.number(1),"scheduledDate":.string("2026-01-01"),"fromPage":.number(1),"toPage":.number(1),"pageCount":.number(1)])
+        let summary=QuranSummary(records:[record],verses:[verse])
+        XCTAssertTrue(summary.memory.isEmpty);XCTAssertTrue(summary.revision.isEmpty);XCTAssertEqual(summary.revisionVolume,0)
+    }
+    @MainActor func testQuranDailySourceIsIdempotentAndAdvancesViaHomeTask() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        let plan=QuranPlan(title:"Plan",kind:"memorization",first:0,last:6,cursor:0,quantity:2,weekdays:Array(1...7))
+        store.updateQuran{$0.plans=[plan]}
+        store.prepareQuranToday();store.prepareQuranToday()
+        XCTAssertNil(store.error);XCTAssertEqual(store.rows("quran_records").count,1)
+        let record=try XCTUnwrap(store.rows("quran_records").first)
+        let task=try XCTUnwrap(store.rows("tasks").first{$0.text("sourceId")==record.id})
+        try store.commit(DomainEngine.complete(store.document,record:task,table:"tasks",done:true))
+        XCTAssertEqual(store.quranWorkspace.plans[0].cursor,2)
+        store.finishQuranPractice(record)
+        XCTAssertEqual(store.quranWorkspace.plans[0].cursor,2)
+        store.prepareQuranToday();XCTAssertEqual(store.rows("quran_records").count,1)
+    }
+    @MainActor func testCompletedPreparationDoesNotScheduleAnotherReminder() throws {
+        var document=GoalStore.empty(),state=AcademicState(),prep=LecturePreparation()
+        prep.previewed=true;prep.prerequisitesReviewed=true;prep.questionsPrepared=true;prep.materialsReady=true;prep.reviewed=true
+        prep.preparationReminder=Date().addingTimeInterval(3600);prep.nextReview=Date().addingTimeInterval(7200)
+        state.lectures["schedule:2026-12-15"]=prep
+        try HubPreferences.write(state,key:"academicSystemV1",document:&document)
+        let reminders=NotificationCoordinator.plan(document:document,now:Date())
+        XCTAssertFalse(reminders.contains{$0.id.hasPrefix("academic-preparation:") || $0.id.hasPrefix("academic-review:")})
+    }
+    @MainActor func testBackupRoundTripPreservesAllConnectedWorkspaces() throws {
+        var document=GoalStore.empty()
+        var academic=AcademicState();academic.topics=[.init(courseID:"c",title:"Topic")]
+        var learning=LearningWorkspace();learning.goals=[.init(title:"Goal",journeyIDs:["items:c"])]
+        var quran=QuranWorkspace();quran.lastPage=55;quran.verses["1:1"]=QuranVersePractice()
+        var hub=LifeHubState();hub.slots=[.init(activityID:"learning:id",day:Dates.day(),minutes:25)]
+        try HubPreferences.write(academic,key:"academicSystemV1",document:&document)
+        try HubPreferences.write(learning,key:"learningWorkspaceV1",document:&document)
+        try HubPreferences.write(quran,key:"quranWorkspaceV1",document:&document)
+        try HubPreferences.write(hub,key:"lifeHubV1",document:&document)
+        let restored=try GoalStore.decode(JSONEncoder().encode(BackupTransfer.sanitized(document)))
+        for key in ["academicSystemV1","learningWorkspaceV1","quranWorkspaceV1","lifeHubV1"] {
+            XCTAssertEqual(DomainEngine.preference(restored,key:key),DomainEngine.preference(document,key:key))
+        }
+    }
+    @MainActor func testCurrentSemesterScheduleDoesNotProjectAnotherCoursesLecture() throws {
+        let day=Dates.parse("2026-12-15")
+        var document=GoalStore.empty(),state=AcademicState()
+        let term=AcademicTerm(title:"Current",start:Dates.parse("2026-12-01"),end:Dates.parse("2026-12-31"),courseIDs:["current"])
+        state.terms=[term];state.activeTermID=term.id
+        try HubPreferences.write(state,key:"academicSystemV1",document:&document)
+        let schedules=["current","old"].map{course in Record(fields:["id":.string(course),"courseId":.string(course),"title":.string(course),"createdAt":.string("2026-01-01"),"dayOfWeek":.number(Double(DomainEngine.weekday(day))),"startTime":.string("08:00"),"durationMinutes":.number(90)])}
+        DomainEngine.set(schedules,table:"lecture_schedules",in:&document)
+        XCTAssertEqual(DomainEngine.occurrences(on:day,document:document).map{$0.text("courseId")},["current"])
+    }
+    func testQuranUndoRewindsAcrossLaterCompletionsAndReactivatesFinishedPlan() {
+        let verses=(1...6).map{QuranVerse(surah:1,ayah:$0,page:1,text:"")}
+        var plan=QuranPlan(title:"Test",kind:"memorization",first:0,last:5,cursor:6,quantity:2,weekdays:[1],active:false)
+        func record(_ id:String,_ first:Int,_ last:Int,_ done:Bool)->Record{Record(fields:["id":.string("plan_"+plan.id+"_"+id),"surahNumber":.number(1),"endSurahNumber":.number(1),"fromAyah":.number(Double(first)),"toAyah":.number(Double(last)),"isCompleted":.number(done ? 1:0)])}
+        var records=[record("a",1,2,true),record("b",3,4,false),record("c",5,6,true)]
+        QuranPracticeEngine.reconcile(&plan,records:records,verses:verses)
+        XCTAssertEqual(plan.cursor,2);XCTAssertTrue(plan.active)
+        records[1]=record("b",3,4,true)
+        QuranPracticeEngine.reconcile(&plan,records:records,verses:verses)
+        XCTAssertEqual(plan.cursor,6);XCTAssertFalse(plan.active)
+        records[0]=record("a",1,2,false)
+        QuranPracticeEngine.reconcile(&plan,records:records,verses:verses)
+        XCTAssertEqual(plan.cursor,0);XCTAssertTrue(plan.active)
+        plan.active=false
+        QuranPracticeEngine.reconcile(&plan,records:records,verses:verses)
+        XCTAssertFalse(plan.active)
+    }
+    func hubLearningRoot(_ lessons:[JSONValue])->JSONValue {
+        .object(["version":.number(2),"assignments":.array([]),"specializations":.array([]),"items":.array([.object(["id":.string("course"),"title":.string("Course"),"kind":.string("course"),"lessons":.array(lessons)])])])
+    }
+    func testHubLearningIdentitySurvivesReordering() throws {
+        let a:JSONValue = .object(["id":.string("a"),"title":.string("A")])
+        let b:JSONValue = .object(["id":.string("b"),"title":.string("B")])
+        let unit=try XCTUnwrap(LearningCatalog.units(hubLearningRoot([a,b])).first)
+        let reordered=hubLearningRoot([b,a])
+        let path=try XCTUnwrap(unit.location.resolve(in:reordered))
+        XCTAssertEqual(reordered.at(path).at([.field("id")]),.string("a"))
+        XCTAssertEqual(LearningCatalog.units(reordered).last?.id,unit.id)
+    }
+    func testHubSharedCourseHasOneIdentityAcrossSpecialization() throws {
+        var root=hubLearningRoot([.object(["id":.string("lesson"),"title":.string("Lesson")])])
+        let subject:JSONValue = .object(["id":.string("subject"),"courseId":.string("course")])
+        let spec:JSONValue = .object(["id":.string("spec"),"title":.string("Spec"),"paths":.array([.object(["id":.string("path"),"subjects":.array([subject])])])])
+        root=root.replacing([.field("specializations")],with:.array([spec]))
+        let units=LearningCatalog.units(root)
+        XCTAssertEqual(units.count,1)
+        XCTAssertEqual(Set(units[0].journeyIDs),Set(["items:course","specializations:spec"]))
+    }
+    func testHubPlanCannotDuplicateActivitiesOrExceedBudget() {
+        let a=HubActivity(id:"a",title:"A",kind:.learning,reference:"a",minutes:45,done:false,priority:90,reason:"")
+        let b=HubActivity(id:"b",title:"B",kind:.learning,reference:"b",minutes:30,done:false,priority:60,reason:"")
+        let fixed=HubActivity(id:"fixed",title:"Lecture",kind:.task,reference:"x",minutes:90,done:false,fixed:true,priority:100,reason:"")
+        let plan=HubPlanProposal.build([a,a,b,fixed],day:"2026-01-01",budget:60,energy:"normal")
+        XCTAssertEqual(plan.slots.map(\.activityID),["a"])
+        XCTAssertLessThanOrEqual(plan.slots.reduce(0){$0+$1.minutes},60)
+        XCTAssertEqual(plan.deferred.map(\.id),["b"])
+    }
+    func testHubPausedFocusDoesNotAccumulateBackgroundTime() {
+        let start=Date(timeIntervalSince1970:1000)
+        var session=HubFocusSession(activityID:"a",title:"A",minutes:25,runningSince:start)
+        session.accumulatedSeconds=session.seconds(now:start.addingTimeInterval(20));session.runningSince=nil
+        XCTAssertEqual(session.seconds(now:start.addingTimeInterval(1000)),20)
+    }
+    func testHubReviewCardIntervalsAreExplicitAndRepeatable() {
+        var card=LearningCard(unitID:"u",question:"Q",answer:"A")
+        let day=Dates.parse("2026-01-01")
+        card.rate(easy:true,now:day);XCTAssertEqual(Dates.day(card.due),"2026-01-02")
+        card.rate(easy:true,now:card.due);XCTAssertEqual(Dates.day(card.due),"2026-01-05")
+        card.rate(easy:false,now:card.due);XCTAssertEqual(Dates.day(card.due),"2026-01-06")
+        XCTAssertEqual(card.stage,0);XCTAssertEqual(card.attempts,3)
+    }
+    @MainActor func testHubFocusCompletionUpdatesOriginalLessonAndStoresSessionOnce() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        let root=hubLearningRoot([.object(["id":.string("lesson"),"title":.string("Lesson")])])
+        try store.writePreference("independentLearning",value:String(decoding:JSONEncoder().encode(root),as:UTF8.self))
+        let unit=try XCTUnwrap(store.learningUnits.first),activity=try XCTUnwrap(store.hubActivity(unit.id))
+        store.startHubSession(activity);store.finishHubSession(notes:"Learned",nextStep:"Practice",complete:true)
+        XCTAssertNil(store.error);XCTAssertTrue(store.learningUnits[0].read)
+        XCTAssertEqual(store.lifeHub.sessions.count,1)
+        XCTAssertEqual(store.learningWorkspace.units[unit.id]?.takeaway,"Learned")
+        XCTAssertFalse((store.learningWorkspace.units[unit.id] ?? LearningPracticeState()).mastered(read:true))
+        store.finishHubSession(notes:"Again",nextStep:"",complete:true)
+        XCTAssertEqual(store.lifeHub.sessions.count,1)
+    }
+    @MainActor func testHubDeletedLessonCannotCompleteTheReplacementAtItsOldIndex() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        let a:JSONValue = .object(["id":.string("a"),"title":.string("A")]),b:JSONValue = .object(["id":.string("b"),"title":.string("B")])
+        try store.writePreference("independentLearning",value:String(decoding:JSONEncoder().encode(hubLearningRoot([a,b])),as:UTF8.self))
+        store.startHubSession(try XCTUnwrap(store.hubActivity(store.learningUnits[0].id)))
+        try store.writePreference("independentLearning",value:String(decoding:JSONEncoder().encode(hubLearningRoot([b])),as:UTF8.self))
+        store.finishHubSession(notes:"",nextStep:"",complete:true)
+        XCTAssertNotNil(store.error);XCTAssertFalse(store.learningUnits[0].read)
+        XCTAssertNotNil(store.lifeHub.active)
+        store.finishHubSession(notes:"Source removed",nextStep:"",complete:false)
+        XCTAssertNil(store.lifeHub.active);XCTAssertEqual(store.lifeHub.sessions.count,1)
+    }
+    @MainActor func testHubAcademicStudyCompletionDoesNotCreateDuplicateTasks() throws {
+        let directory=URL.temporaryDirectory.appending(path:UUID().uuidString);defer{try? FileManager.default.removeItem(at:directory)}
+        let store=GoalStore(file:directory.appending(path:"state.json"))
+        let block=AcademicStudyBlock(courseID:"c",topicID:"t",title:"Study",day:Date(),minutes:30)
+        store.updateAcademic{$0.studyBlocks=[block]}
+        let activities=store.hubActivities().filter{$0.reference==block.id}
+        XCTAssertEqual(activities.count,1)
+        store.startHubSession(try XCTUnwrap(activities.first));store.finishHubSession(notes:"Done",nextStep:"",complete:true)
+        XCTAssertTrue(store.academic.studyBlocks[0].done)
+        XCTAssertTrue(store.rows("tasks").isEmpty)
+        XCTAssertEqual(store.lifeHub.sessions[0].activityID,"academic-study:"+block.id)
+    }
 }

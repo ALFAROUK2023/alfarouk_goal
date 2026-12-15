@@ -30,6 +30,7 @@ struct QuranSummary {
             return a==b ? $0.text("createdAt")<$1.text("createdAt"):a<b
         }
         for r in completed {
+            if r.text("type")=="recitation"{continue}
             let memoryRecord=r.text("type")=="memorization"
             let selected=verses.filter {v in
                 let surah=r.number("surahNumber"),endSurah=r.number("endSurahNumber")

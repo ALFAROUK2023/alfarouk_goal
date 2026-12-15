@@ -59,6 +59,21 @@ import SwiftUI
             }
         }
         let study=JSONValue.string(DomainEngine.preference(document,key:"studyPlanner")).decoded
+        let academicRaw=DomainEngine.preference(document,key:"academicSystemV1")
+        if let academic=try? JSONDecoder().decode(AcademicState.self,from:Data(academicRaw.utf8)) {
+            for (key,preparation) in academic.lectures {
+                if !preparation.reviewed{add("academic-review:"+key,"موعد مراجعة محاضرة",preparation.nextReview,"activity:lecture-review:"+key)}
+                if preparation.preparationFraction<1{add("academic-preparation:"+key,"موعد تحضير محاضرة",preparation.preparationReminder,"activity:preparation:"+key)}
+            }
+        }
+        let workspaceRaw=DomainEngine.preference(document,key:"learningWorkspaceV1")
+        if let quran=try? HubPreferences.decode(QuranWorkspace.self,key:"quranWorkspaceV1",document:document,fallback:{QuranWorkspace()}) {
+            for (id,practice) in quran.verses{add("quran-review:"+id,"موعد تثبيت آية "+id,practice.due,"activity:quran-review:"+id)}
+        }
+        if let workspace=try? JSONDecoder().decode(LearningWorkspace.self,from:Data(workspaceRaw.utf8)){
+            for (id,progress) in workspace.units{add("learning-review:"+id,"مراجعة محتوى تعليمي",progress.reviewAt,"activity:"+id)}
+            for card in workspace.cards{add("learning-card:"+card.id,card.question,card.due,"activity:card:"+card.id)}
+        }
         for exam in study.at([.field("exams")]).elements {
             guard let date=DomainEngine.instant(exam.at([.field("date")]).string) else{continue}
             for lead in [0,60,1440]{add("exam:\(exam.at([.field("id")]).string):\(lead)","اختبار "+exam.at([.field("title")]).string,date.addingTimeInterval(-Double(lead)*60),"university")}

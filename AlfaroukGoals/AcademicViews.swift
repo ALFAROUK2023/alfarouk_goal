@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct UniversityView: View {
+struct LegacyUniversityView: View {
     @EnvironmentObject var store: GoalStore
     var body: some View {
         List {

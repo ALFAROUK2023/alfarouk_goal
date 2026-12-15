@@ -69,6 +69,7 @@ struct VerseDetailView:View {
     }
 }
 struct MadinahMushafView:View {
+    @EnvironmentObject var store:GoalStore
     @State private var page=1
     @State private var layout:[[JSONValue]]=[]
     @State private var verses:[QuranVerse]=[]
@@ -90,7 +91,7 @@ struct MadinahMushafView:View {
                     }.scaleEffect(zoom).gesture(MagnifyGesture().onChanged{zoom=min(4,max(1,$0.magnification))}.onEnded{_ in zoom=1})
                 }.padding(12)
             }else{ProgressView()}
-        }.navigationTitle("مصحف المدينة").task{load()}.onChange(of:page){_,_ in loadFont()}
+        }.navigationTitle("مصحف المدينة").task{page=max(1,min(604,store.quranWorkspace.lastPage));load()}.onChange(of:page){_,value in loadFont();store.updateQuran{$0.lastPage=value}}
         .sheet(item:$selected){v in NavigationStack{VerseDetailView(verse:v)}}
     }
     func load(){do{

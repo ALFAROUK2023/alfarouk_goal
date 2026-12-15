@@ -30,20 +30,28 @@ extension JSONValue {
 }
 
 extension GoalStore {
+    func readLearningRoot()throws->JSONValue {
+        let raw=DomainEngine.preference(document,key:"independentLearning")
+        if raw.isEmpty{return .object(["version":.number(2),"items":.array([]),"assignments":.array([]),"specializations":.array([])])}
+        let value=try JSONDecoder().decode(JSONValue.self,from:Data(raw.utf8))
+        guard [1,2].contains(value.at([.field("version")]).integer) else{throw PortError.invalid("نسخة بيانات التعليم غير مدعومة")}
+        guard case .array=value.at([.field("items")]),case .array=value.at([.field("assignments")]) else{throw PortError.invalid("بيانات التعليم ناقصة؛ لم تُغيّر النسخة المحفوظة")}
+        return value
+    }
     var learning:JSONValue {
         let raw=rows("app_settings").first{$0.text("key")=="independentLearning"}?.text("value") ?? ""
         return (try? JSONDecoder().decode(JSONValue.self,from:Data(raw.utf8))) ?? .object(["version":.number(2),"items":.array([]),"assignments":.array([]),"specializations":.array([])])
     }
     func writeLearning(_ path:[LearningStep],value:JSONValue) {
         perform {
-            let next=learning.replacing(path,with:value)
+            let next=try readLearningRoot().replacing(path,with:value)
             let data=try JSONEncoder().encode(next)
             try writePreference("independentLearning",value:String(decoding:data,as:UTF8.self))
         }
     }
 }
 
-struct NativeLearningView:View {
+struct LegacyNativeLearningView:View {
     var body:some View {
         List {
             Section {Text("استثمر في نفسك").font(.title2.bold())}
@@ -115,14 +123,16 @@ struct LearningDetail:View {
                 }
                 if kind=="lessons" {TextField("رابط الدرس",text:text("link")).keyboardType(.URL).textInputAutocapitalization(.never)}
                 if ["lessons","practices","assignments"].contains(kind) {
-                    Toggle("مكتمل",isOn:Binding(get:{!item.at([.field("completedAt")]).string.isEmpty},set:{done in
-                        store.writeLearning(path+[.field("completedAt")],value:done ? .string(ISO8601DateFormatter().string(from:Date())):.null)
+                    Toggle(kind=="lessons" ? "اطلعت على المحتوى":"أنهيت العمل",isOn:Binding(get:{!item.at([.field("completedAt")]).string.isEmpty},set:{done in
+                        if let unit=store.learningUnits.first(where:{$0.location.resolve(in:store.learning)==path}){store.setLearningRead(unit.id,read:done)}
+                        else{store.writeLearning(path+[.field("completedAt")],value:done ? .string(ISO8601DateFormatter().string(from:Date())):.null)}
                     }))
                 }
             }
             let progress=LearningEngine.progress(item,kind:kind,root:store.learning)
             if progress.total>0 {Section("التقدم") {ProgressView(value:Double(progress.completed),total:Double(progress.total));Text("\(progress.completed) من \(progress.total)")}}
             LearningOptions(path:path,kind:kind)
+            if let unit=store.learningUnits.first(where:{$0.location.resolve(in:store.learning)==path}){NavigationLink("الفهم والتطبيق والمراجعة والجلسات"){LearningStudioView(unitID:unit.id)}}
             ForEach(children(kind),id:\.key) { child in
                 NavigationLink(child.title) {LearningCollection(path:path+[.field(child.key)],title:child.title,kind:child.key)}
             }

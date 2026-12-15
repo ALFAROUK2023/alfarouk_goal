@@ -28,14 +28,20 @@ struct EntityWorkspace:View {
     @State private var newMilestone=""
     var current:Record {store.rows(table).first{$0.id==initial.id} ?? initial}
     func string(_ key:String)->Binding<String> {
-        Binding(get:{current.text(key)},set:{value in save{
-            $0.fields[key] = .string(value)
+        Binding(get:{current.text(key)},set:{value in
             if key=="status" {
-                let done=["completed","submitted"].contains(value)
-                $0.fields["isCompleted"] = .number(done ? 1:0)
-                $0.fields["completedAt"] = done ? .string(DomainEngine.iso(Date())):.null
-            }
-        }})
+                store.perform{
+                    let done=["completed","submitted"].contains(value)
+                    var next=store.document
+                    if done || current.complete{next=try DomainEngine.complete(next,record:current,table:table,done:done)}
+                    guard var record=DomainEngine.records(next,table).first(where:{$0.id==current.id}) else{throw PortError.invalid("السجل لم يعد موجودًا")}
+                    record.fields["status"] = .string(value)
+                    DomainEngine.put(record,table:table,in:&next);try store.commit(next)
+                }
+            }else{save{
+                $0.fields[key] = .string(value)
+            }}
+        })
     }
     func integer(_ key:String)->Binding<Int> {
         Binding(get:{current.number(key)},set:{value in save{$0.fields[key] = .number(Double(value))}})
@@ -67,7 +73,7 @@ struct EntityWorkspace:View {
             Section("الملاحظات"){TextField("ملاحظات",text:string("notes"),axis:.vertical).lineLimit(3...10)}
         }.navigationTitle(current.title)
         .sheet(isPresented:$edit){NavigationStack{RecordEditor(table:table,existing:current)}}
-        .sheet(isPresented:$focus){FocusView(record:current)}
+        .sheet(isPresented:$focus){NavigationStack{HubSessionView()}}
     }
     @ViewBuilder private var taskSections:some View {
         Section("الوقت والحالة") {
@@ -76,7 +82,9 @@ struct EntityWorkspace:View {
             Picker("الحالة",selection:string("status")) {
                 ForEach(["scheduled","dueNow","inProgress","completed","overdue","skipped","cancelled"],id:\.self){Text(statusLabel($0)).tag($0)}
             }
-            Button("جلسة تركيز"){focus=true}
+            Button("جلسة تركيز"){
+                if let activity=store.hubActivity("task:"+current.id){store.startHubSession(activity);focus=store.lifeHub.active?.activityID==activity.id}
+            }
         }
         if !current.isLinked {
             Section("التكرار") {

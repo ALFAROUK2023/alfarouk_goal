@@ -29,12 +29,12 @@ struct StudyPlannerView:View {
         List {
             Section("الدرجات") {
                 ForEach(store.rows("courses").filter{courseId==nil || $0.id==courseId}){r in
-                    NavigationLink(r.title){GradeEditor(course:r)}
+                    NavigationLink(r.title){AcademicGradebookView(course:r)}
                 }
             }
             Section("الاختبارات") {
                 ForEach(Array(exams.enumerated()),id:\.offset){_,exam in
-                    VStack(alignment:.leading){Text(exam.at([.field("title")]).string);Text(exam.at([.field("date")]).string).font(.caption).foregroundStyle(.secondary)}
+                    NavigationLink{AcademicExamDetailView(examID:exam.at([.field("id")]).string)}label:{VStack(alignment:.leading){Text(exam.at([.field("title")]).string);Text(exam.at([.field("date")]).string).font(.caption).foregroundStyle(.secondary)}}
                 }.onDelete{indices in
                     let removing=indices.map{exams[$0].at([.field("id")]).string}
                     let remaining=data.at([.field("exams")]).elements.filter{!removing.contains($0.at([.field("id")]).string)}
@@ -115,7 +115,7 @@ struct LectureDayView:View {
     var lectures:[Record]{DomainEngine.occurrences(on:day,document:store.document)}
     var body:some View{List{
         DatePicker("اليوم",selection:$day,displayedComponents:.date)
-        ForEach(lectures){r in NavigationLink{EntityWorkspace(initial:r,table:"lectures")}label:{VStack(alignment:.leading){Text(r.title);Text("\(r.text("startTime")) · \(attendanceLabel(r.attendance(at:Date())))").font(.caption)}}}
+        ForEach(lectures){r in NavigationLink{LecturePreparationView(lecture:r)}label:{VStack(alignment:.leading){Text(r.title);Text("\(r.text("startTime")) · \(attendanceLabel(r.attendance(at:Date())))").font(.caption)}}}
     }.navigationTitle("الحضور والمحاضرات")}
 }
 

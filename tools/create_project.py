@@ -56,7 +56,7 @@ def configs(prefix, settings):
     return add(prefix+'configs',{'isa':'XCConfigurationList','buildConfigurations':ids,'defaultConfigurationIsVisible':0,'defaultConfigurationName':'Release'})
 common = {'SDKROOT':'iphoneos','IPHONEOS_DEPLOYMENT_TARGET':'17.0','SWIFT_VERSION':'5.0','CLANG_ENABLE_MODULES':'YES','CLANG_ENABLE_OBJC_ARC':'YES','ENABLE_TESTABILITY':'YES'}
 project_configs = configs('project-',common)
-app_configs = configs('app-',{'PRODUCT_BUNDLE_IDENTIFIER':'com.alfarouk.goals.ios','PRODUCT_NAME':'$(TARGET_NAME)','INFOPLIST_FILE':'AlfaroukGoals/Info.plist','TARGETED_DEVICE_FAMILY':'1,2','MARKETING_VERSION':'0.2.0','CURRENT_PROJECT_VERSION':'2','CODE_SIGN_STYLE':'Automatic','ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon','OTHER_LDFLAGS':'$(inherited) -lz','SWIFT_EMIT_LOC_STRINGS':'YES','ENABLE_USER_SCRIPT_SANDBOXING':'YES'})
+app_configs = configs('app-',{'PRODUCT_BUNDLE_IDENTIFIER':'com.alfarouk.goals.ios','PRODUCT_NAME':'$(TARGET_NAME)','INFOPLIST_FILE':'AlfaroukGoals/Info.plist','TARGETED_DEVICE_FAMILY':'1,2','MARKETING_VERSION':'0.5.1','CURRENT_PROJECT_VERSION':'6','CODE_SIGN_STYLE':'Automatic','ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon','OTHER_LDFLAGS':'$(inherited) -lz','SWIFT_EMIT_LOC_STRINGS':'YES','ENABLE_USER_SCRIPT_SANDBOXING':'YES'})
 for mode in ['Debug','Release']:
     objects[uid('app-'+mode)]['buildSettings']['CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]'] = 'AlfaroukGoals/Simulator.entitlements'
 test_configs = configs('test-',{'PRODUCT_BUNDLE_IDENTIFIER':'com.alfarouk.goals.ios.tests','PRODUCT_NAME':'$(TARGET_NAME)','GENERATE_INFOPLIST_FILE':'YES','TEST_HOST':'$(BUILT_PRODUCTS_DIR)/AlfaroukGoals.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AlfaroukGoals','BUNDLE_LOADER':'$(TEST_HOST)','CODE_SIGN_STYLE':'Automatic','TARGETED_DEVICE_FAMILY':'1,2'})
@@ -86,3 +86,4 @@ catalog = ROOT/'AlfaroukGoals/Assets.xcassets'; icon = catalog/'AppIcon.appicons
 (catalog/'Contents.json').write_text(json.dumps({'info':{'author':'xcode','version':1}}))
 (icon/'Contents.json').write_text(json.dumps({'images':[{'filename':'AppIcon.png','idiom':'universal','platform':'ios','size':'1024x1024'}],'info':{'author':'xcode','version':1}}))
 print('Generated app and XCTest targets')
+

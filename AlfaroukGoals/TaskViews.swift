@@ -51,7 +51,7 @@ struct RecordListView: View {
     var readOnly:Bool {["activity_logs","achievements","reward_ledger"].contains(table)}
     var records: [Record] {
         store.rows(table).filter {
-            (date == nil || $0.text("scheduledDate") == date) &&
+            !(table=="tasks" && $0.text("sourceType").hasPrefix("club")) && (date == nil || $0.text("scheduledDate") == date) &&
             (search.isEmpty || $0.title.localizedCaseInsensitiveContains(search)) &&
             (filter == 0 || (filter == 1 ? !$0.complete : $0.complete))
         }.sorted { $0.text("scheduledDate") < $1.text("scheduledDate") }
@@ -76,6 +76,7 @@ struct RecordEditor: View {
     let table: String
     var existing: Record? = nil
     var initialDate: String? = nil
+    var initialCourseID: String? = nil
     @State private var title = ""
     @State private var notes = ""
     @State private var date = Date()
@@ -114,7 +115,7 @@ struct RecordEditor: View {
                 Picker("المقرر",selection:$course) { Text("بدون مقرر").tag(""); ForEach(store.rows("courses")) { Text($0.title).tag($0.id) } }
             }
             if table == "quran_records" {
-                Picker("النوع",selection:$quranType) { Text("حفظ").tag("memorization");Text("مراجعة").tag("revision") }
+                Picker("النوع",selection:$quranType) { Text("حفظ").tag("memorization");Text("مراجعة").tag("revision");Text("تلاوة").tag("recitation") }
                 Stepper("من صفحة \(fromPage)",value:$fromPage,in:1...604)
                 Stepper("إلى صفحة \(toPage)",value:$toPage,in:fromPage...604)
             }
@@ -125,6 +126,7 @@ struct RecordEditor: View {
         .onAppear(perform:load).onChange(of:fromPage) { _,v in toPage=max(v,toPage) }
     }
     private func load() {
+        if existing == nil {course=initialCourseID ?? ""}
         date=Dates.parse(existing?.dateKey ?? initialDate ?? Dates.day())
         guard let r=existing else { return }
         title=r.title;notes=r.text("notes");category=r.text("category").isEmpty ? "الدراسة" : r.text("category")
@@ -156,6 +158,11 @@ struct RecordEditor: View {
             let conflicts=DomainEngine.conflicts(r,with:store.rows("tasks").filter{!$0.isLinked}+store.rows("lectures"))
             if !conflicts.isEmpty {throw PortError.invalid("الوقت يتعارض مع: "+conflicts.map(\.title).joined(separator:"، "))}
             try store.upsert(r,table:table)
+            if table=="courses",existing==nil,let termID=store.academic.activeTermID {
+                store.updateAcademic{state in
+                    if let i=state.terms.firstIndex(where:{$0.id==termID && $0.closedAt==nil}),!state.terms[i].courseIDs.contains(r.id){state.terms[i].courseIDs.append(r.id)}
+                }
+            }
             if reminder { Reminders.schedule(id:r.id,title:r.title,date:reminderDate) { message in if let message { store.error=message } } }
             dismiss()
         } catch { store.error=error.localizedDescription }
